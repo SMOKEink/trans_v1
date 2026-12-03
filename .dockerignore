@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/coverage
+.git
+.env
+.env.*
+certs
+uploads
+backups
+playwright-report
+test-results
+backend/src/generated
+docs
+*.md
+# Read-only Lovable reference (docs/design/06-lovable-design.md), also covered by "docs" above.
+docs/design/lovable-reference

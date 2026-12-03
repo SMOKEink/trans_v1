@@ -1,0 +1,412 @@
+// jotia database schema (design: docs/design/02-technical-design.md §5 + 04-final-decisions.md).
+//
+// Rules applied everywhere:
+// - ids are UUIDs, dates are `timestamptz` (@db.Timestamptz(3)), max lengths also in the DB (@db.VarChar).
+// - onDelete: Restrict — users and listings are never hard-deleted; child rows are deleted explicitly.
+// - CHECK constraints and the partial trigram index are written in raw SQL in the migrations.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum AuthProvider {
+  EMAIL
+  FORTY_TWO
+}
+
+enum Role {
+  USER
+  MODERATOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum Language {
+  EN
+  FR
+  AR
+}
+
+enum ListingCondition {
+  NEW
+  LIKE_NEW
+  GOOD
+  FAIR
+  FOR_PARTS
+}
+
+enum ListingStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+  REMOVED
+}
+
+enum MemberRole {
+  BUYER
+  SELLER
+}
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+}
+
+enum ReportReason {
+  SCAM
+  FORBIDDEN_ITEM
+  OFFENSIVE
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+// ───────────────────────────── Accounts ─────────────────────────────
+
+model User {
+  id                 String       @id @default(uuid()) @db.Uuid
+  username           String       @unique @db.VarChar(20)
+  email              String?      @unique @db.VarChar(254)
+  passwordHash       String?      @db.VarChar(100)
+  authProvider       AuthProvider
+  fortyTwoId         Int?         @unique
+  role               Role         @default(USER)
+  language           Language     @default(EN)
+  bio                String       @default("") @db.VarChar(300)
+  avatarPath         String?      @db.VarChar(200)
+  twoFactorSecret    String?      @db.VarChar(200) // encrypted (AES-256-GCM)
+  twoFactorEnabledAt DateTime?    @db.Timestamptz(3)
+  twoFactorLastStep  Int? // last accepted TOTP time step (replay protection)
+  bannedAt           DateTime?    @db.Timestamptz(3)
+  banReason          String?      @db.VarChar(500)
+  deletedAt          DateTime?    @db.Timestamptz(3)
+  createdAt          DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime     @updatedAt @db.Timestamptz(3)
+
+  sessions             Session[]
+  backupCodes          BackupCode[]
+  apiKeys              ApiKey[]
+  listings             Listing[]            @relation("ListingSeller")
+  boughtListings       Listing[]            @relation("ListingBuyer")
+  removedListings      Listing[]            @relation("ListingRemovedBy")
+  favorites            Favorite[]
+  ratingsGiven         Rating[]             @relation("RatingRater")
+  ratingsReceived      Rating[]             @relation("RatingSeller")
+  conversationsAsBuyer Conversation[]
+  memberships          ConversationMember[]
+  messages             Message[]
+  friendshipsLow       Friendship[]         @relation("FriendshipLow")
+  friendshipsHigh      Friendship[]         @relation("FriendshipHigh")
+  friendRequestsSent   Friendship[]         @relation("FriendshipRequester")
+  blocksGiven          Block[]              @relation("BlockBlocker")
+  blocksReceived       Block[]              @relation("BlockBlocked")
+  reportsMade          Report[]             @relation("ReportReporter")
+  reportsAgainst       Report[]             @relation("ReportTargetUser")
+  reportsHandled       Report[]             @relation("ReportHandledBy")
+  auditActions         AuditLog[]           @relation("AuditActor")
+  auditTargets         AuditLog[]           @relation("AuditTargetUser")
+  notifications        Notification[]       @relation("NotificationUser")
+  notificationsCaused  Notification[]       @relation("NotificationActor")
+}
+
+model Session {
+  id                      String   @id @default(uuid()) @db.Uuid
+  tokenHash               String   @unique @db.VarChar(64) // SHA-256 of the cookie value
+  userId                  String   @db.Uuid
+  twoFactorPending        Boolean  @default(false)
+  failedTwoFactorAttempts Int      @default(0)
+  expiresAt               DateTime @db.Timestamptz(3)
+  lastActiveAt            DateTime @default(now()) @db.Timestamptz(3)
+  userAgent               String?  @db.VarChar(200)
+  createdAt               DateTime @default(now()) @db.Timestamptz(3) // 30-day absolute limit computed from here
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model BackupCode {
+  id       String    @id @default(uuid()) @db.Uuid
+  userId   String    @db.Uuid
+  codeHash String    @db.VarChar(64)
+  usedAt   DateTime? @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, codeHash])
+}
+
+model ApiKey {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  name       String    @db.VarChar(50)
+  prefix     String    @db.VarChar(16) // shown in the list so the owner can recognise the key
+  keyHash    String    @unique @db.VarChar(64)
+  lastUsedAt DateTime? @db.Timestamptz(3)
+  revokedAt  DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+}
+
+// ───────────────────────────── Market ─────────────────────────────
+
+model Category {
+  key      String    @id @db.VarChar(30)
+  listings Listing[]
+}
+
+model City {
+  key      String    @id @db.VarChar(30)
+  listings Listing[]
+}
+
+model Listing {
+  id            String           @id @default(uuid()) @db.Uuid
+  sellerId      String           @db.Uuid
+  title         String           @db.VarChar(80)
+  description   String           @db.VarChar(2000)
+  price         Int // whole MAD, 0 … 10 000 000 (CHECK in SQL)
+  negotiable    Boolean          @default(false)
+  condition     ListingCondition
+  categoryKey   String           @db.VarChar(30)
+  cityKey       String           @db.VarChar(30)
+  status        ListingStatus    @default(AVAILABLE)
+  searchText    String // normalizeSearchText(title + description), see shared/
+  buyerId       String?          @db.Uuid
+  soldAt        DateTime?        @db.Timestamptz(3)
+  removedAt     DateTime?        @db.Timestamptz(3)
+  removedReason String?          @db.VarChar(500)
+  removedById   String?          @db.Uuid
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime         @updatedAt @db.Timestamptz(3)
+
+  seller        User           @relation("ListingSeller", fields: [sellerId], references: [id], onDelete: Restrict)
+  buyer         User?          @relation("ListingBuyer", fields: [buyerId], references: [id], onDelete: Restrict)
+  removedBy     User?          @relation("ListingRemovedBy", fields: [removedById], references: [id], onDelete: Restrict)
+  category      Category       @relation(fields: [categoryKey], references: [key], onDelete: Restrict)
+  city          City           @relation(fields: [cityKey], references: [key], onDelete: Restrict)
+  photos        ListingPhoto[]
+  favorites     Favorite[]
+  rating        Rating?
+  conversations Conversation[]
+  reports       Report[]
+  auditLogs     AuditLog[]
+
+  @@index([sellerId, createdAt])
+  @@index([status, createdAt])
+  @@index([categoryKey])
+  @@index([cityKey])
+  @@index([price])
+  @@index([createdAt])
+}
+
+model ListingPhoto {
+  id        String   @id @default(uuid()) @db.Uuid
+  listingId String   @db.Uuid
+  path      String   @db.VarChar(200)
+  thumbPath String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @db.Timestamptz(3) // order = upload order, first = cover
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+
+  @@index([listingId, createdAt])
+}
+
+model Favorite {
+  userId    String   @db.Uuid
+  listingId String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Restrict)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+
+  @@id([userId, listingId])
+  @@index([listingId])
+}
+
+model Rating {
+  id        String   @id @default(uuid()) @db.Uuid
+  listingId String   @unique @db.Uuid // one rating per sale
+  raterId   String   @db.Uuid
+  sellerId  String   @db.Uuid
+  stars     Int // 1 … 5 (CHECK in SQL)
+  comment   String?  @db.VarChar(500)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  rater   User    @relation("RatingRater", fields: [raterId], references: [id], onDelete: Restrict)
+  seller  User    @relation("RatingSeller", fields: [sellerId], references: [id], onDelete: Restrict)
+
+  @@index([sellerId])
+}
+
+// ───────────────────────────── Chat ─────────────────────────────
+
+model Conversation {
+  id            String   @id @default(uuid()) @db.Uuid
+  listingId     String   @db.Uuid
+  buyerId       String   @db.Uuid
+  lastMessageAt DateTime @default(now()) @db.Timestamptz(3)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  listing  Listing              @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  buyer    User                 @relation(fields: [buyerId], references: [id], onDelete: Restrict)
+  members  ConversationMember[]
+  messages Message[]
+
+  @@unique([listingId, buyerId])
+  @@index([buyerId])
+}
+
+model ConversationMember {
+  conversationId String     @db.Uuid
+  userId         String     @db.Uuid
+  role           MemberRole
+  lastReadAt     DateTime?  @db.Timestamptz(3)
+  hiddenAt       DateTime?  @db.Timestamptz(3) // "deleted from my inbox": only newer messages are shown
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Restrict)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @db.Uuid
+  senderId       String   @db.Uuid
+  body           String?  @db.VarChar(2000) // null when the message is only a file
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Restrict)
+  sender       User         @relation(fields: [senderId], references: [id], onDelete: Restrict)
+  attachment   Attachment?
+
+  @@index([conversationId, createdAt])
+}
+
+model Attachment {
+  id           String    @id @default(uuid()) @db.Uuid
+  messageId    String    @unique @db.Uuid
+  storagePath  String    @db.VarChar(200)
+  previewPath  String?   @db.VarChar(200)
+  mimeType     String    @db.VarChar(50)
+  sizeBytes    Int
+  originalName String    @db.VarChar(255)
+  deletedAt    DateTime? @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Restrict)
+}
+
+// ───────────────────────────── Social ─────────────────────────────
+
+// One row per pair of users, stored as a SORTED pair (userLowId < userHighId) so (A,B) and (B,A)
+// can never both exist.
+model Friendship {
+  userLowId   String           @db.Uuid
+  userHighId  String           @db.Uuid
+  requesterId String           @db.Uuid
+  status      FriendshipStatus @default(PENDING)
+  createdAt   DateTime         @default(now()) @db.Timestamptz(3)
+  respondedAt DateTime?        @db.Timestamptz(3)
+
+  userLow   User @relation("FriendshipLow", fields: [userLowId], references: [id], onDelete: Restrict)
+  userHigh  User @relation("FriendshipHigh", fields: [userHighId], references: [id], onDelete: Restrict)
+  requester User @relation("FriendshipRequester", fields: [requesterId], references: [id], onDelete: Restrict)
+
+  @@id([userLowId, userHighId])
+  @@index([userHighId])
+}
+
+model Block {
+  blockerId String   @db.Uuid
+  blockedId String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  blocker User @relation("BlockBlocker", fields: [blockerId], references: [id], onDelete: Restrict)
+  blocked User @relation("BlockBlocked", fields: [blockedId], references: [id], onDelete: Restrict)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+// ───────────────────────────── Safety & live ─────────────────────────────
+
+model Report {
+  id             String       @id @default(uuid()) @db.Uuid
+  reporterId     String       @db.Uuid
+  listingId      String?      @db.Uuid // exactly one of listingId / targetUserId (CHECK in SQL)
+  targetUserId   String?      @db.Uuid
+  reason         ReportReason
+  comment        String?      @db.VarChar(500)
+  status         ReportStatus @default(OPEN)
+  handledById    String?      @db.Uuid
+  handledAt      DateTime?    @db.Timestamptz(3)
+  resolutionNote String?      @db.VarChar(500)
+  createdAt      DateTime     @default(now()) @db.Timestamptz(3)
+
+  reporter   User     @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Restrict)
+  listing    Listing? @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  targetUser User?    @relation("ReportTargetUser", fields: [targetUserId], references: [id], onDelete: Restrict)
+  handledBy  User?    @relation("ReportHandledBy", fields: [handledById], references: [id], onDelete: Restrict)
+
+  @@index([status, createdAt])
+  @@index([listingId])
+  @@index([targetUserId])
+}
+
+model AuditLog {
+  id              String   @id @default(uuid()) @db.Uuid
+  actorId         String   @db.Uuid
+  action          String   @db.VarChar(50)
+  targetUserId    String?  @db.Uuid
+  targetListingId String?  @db.Uuid
+  details         Json     @default("{}")
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+
+  actor         User     @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  targetUser    User?    @relation("AuditTargetUser", fields: [targetUserId], references: [id], onDelete: Restrict)
+  targetListing Listing? @relation(fields: [targetListingId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@index([targetUserId])
+}
+
+// Stored as type + data + actor, never as text: the frontend translates it (and shows "Deleted user"
+// when the actor was anonymized). groupKey groups e.g. all new messages of one conversation.
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  actorId   String?   @db.Uuid
+  type      String    @db.VarChar(50)
+  data      Json      @default("{}")
+  groupKey  String?   @db.VarChar(100) // "conversation:<id>", "listing:<id>"
+  readAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
+
+  user  User  @relation("NotificationUser", fields: [userId], references: [id], onDelete: Restrict)
+  actor User? @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, groupKey])
+  @@index([userId, updatedAt])
+  @@index([createdAt])
+}

@@ -1,0 +1,1260 @@
+{
+  "app": {
+    "name": "jotia",
+    "nameArabic": "جوطية",
+    "tagline": "Your favorite marketplace, with the soul of a Moroccan souk.",
+    "skipToContent": "Skip to content"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "pages": {
+    "home": "Home",
+    "search": "Search",
+    "listing": "Listing",
+    "profile": "Profile",
+    "sell": "Sell an item",
+    "editListing": "Edit listing",
+    "myListings": "My listings",
+    "favorites": "Favorites",
+    "messages": "Messages",
+    "conversation": "Conversation",
+    "notifications": "Notifications",
+    "friends": "Friends",
+    "login": "Log in",
+    "signup": "Sign up",
+    "login2fa": "Two-factor verification",
+    "settingsProfile": "Profile settings",
+    "settingsSecurity": "Security",
+    "settingsApiKeys": "API keys",
+    "modReports": "Reports",
+    "adminUsers": "Users",
+    "adminUser": "User",
+    "adminAudit": "Audit log",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "status": "Status",
+    "notFound": "Page not found",
+    "login42Unavailable": "42 login unavailable"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "close": "Close",
+    "comingSoon": "This page is being built.",
+    "backHome": "Back to the home page"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong on this page",
+    "text": "The rest of the site still works. You can try again."
+  },
+  "notFound": {
+    "text": "This page does not exist or is no longer available."
+  },
+  "errors": {
+    "VALIDATION_FAILED": "Some fields are not valid.",
+    "INVALID_JSON": "The request could not be read.",
+    "UNAUTHENTICATED": "Please log in to continue.",
+    "FORBIDDEN": "You are not allowed to do this.",
+    "ORIGIN_NOT_ALLOWED": "This request was refused for your safety. Reload the page and try again.",
+    "NOT_FOUND": "Not found.",
+    "CONFLICT": "This changed in the meantime. Reload and try again.",
+    "PAYLOAD_TOO_LARGE": "This is too large.",
+    "UNSUPPORTED_MEDIA_TYPE": "This file type is not supported.",
+    "RATE_LIMITED": "Too many attempts. Please wait a moment.",
+    "SERVICE_UNAVAILABLE": "The service is busy. Please try again.",
+    "INTERNAL_ERROR": "Something went wrong. Please try again.",
+    "NETWORK": "No connection to the server. Check your internet connection.",
+    "EMAIL_TAKEN": "This email is already used.",
+    "USERNAME_TAKEN": "This username is already taken.",
+    "INVALID_CREDENTIALS": "Email or password incorrect.",
+    "ACCOUNT_BANNED": "This account is banned.",
+    "WRONG_PASSWORD": "Wrong password.",
+    "NOT_AN_EMAIL_ACCOUNT": "This is only available for accounts created with an email.",
+    "FILE_REQUIRED": "Please choose a file.",
+    "UNEXPECTED_FILE": "Only one file can be sent here.",
+    "INVALID_UPLOAD": "The upload could not be read. Try again.",
+    "ALREADY_FRIENDS": "You are already friends.",
+    "REQUEST_ALREADY_SENT": "Your friend request is already waiting for an answer.",
+    "CANNOT_TARGET_SELF": "You cannot do this to yourself.",
+    "LISTING_NOT_EDITABLE": "This listing can no longer be edited.",
+    "INVALID_LISTING_STATE": "This listing changed in the meantime. Reload the page.",
+    "PHOTO_LIMIT": "A listing can have 5 photos at most.",
+    "INVALID_BUYER": "Choose someone who wrote to you about this item.",
+    "CANNOT_FAVORITE_OWN": "You cannot save your own listing.",
+    "CANNOT_CHAT_OWN_LISTING": "You cannot write to yourself about your own listing.",
+    "LISTING_NOT_AVAILABLE": "This listing is no longer available: a new conversation cannot be started.",
+    "CANNOT_SEND": "You cannot send messages in this conversation.",
+    "API_KEY_LIMIT": "You already have 3 active API keys. Revoke one first.",
+    "INVALID_API_KEY": "The API key is missing, invalid or revoked.",
+    "INVALID_TWO_FACTOR_CODE": "Wrong code. Check your app and try again.",
+    "TWO_FACTOR_ALREADY_ENABLED": "Two-factor authentication is already on.",
+    "TWO_FACTOR_NOT_ENABLED": "Two-factor authentication is not on for this account.",
+    "TWO_FACTOR_CANCELLED": "Too many wrong codes or too much time passed. Log in again.",
+    "ALREADY_BANNED": "This user is already banned.",
+    "NOT_BANNED": "This user is not banned.",
+    "ROLE_UNCHANGED": "The user already has this role.",
+    "CANNOT_DELETE_SUPER_ADMIN": "Super admin accounts cannot be deleted from the app.",
+    "TWO_FACTOR_REQUIRED": "A two-factor code is required to delete this account.",
+    "WRONG_CONFIRMATION": "The text you typed does not match.",
+    "OAUTH_STATE_INVALID": "The 42 login could not be verified. Please try again.",
+    "OAUTH_DENIED": "You cancelled the 42 login. You can try again or log in with your email.",
+    "FORTY_TWO_UNAVAILABLE": "42 login is unavailable right now. Please try again later.",
+    "CANNOT_REPORT_OWN": "You cannot report yourself or your own listing.",
+    "ALREADY_REPORTED": "You already reported this. A moderator will look at it.",
+    "REPORT_ALREADY_HANDLED": "Another moderator already handled this report.",
+    "CANNOT_RATE": "This sale cannot be rated: it was not sold to a jotia buyer.",
+    "NOT_THE_BUYER": "Only the buyer of this item can rate the seller.",
+    "ALREADY_RATED": "You already rated this sale."
+  },
+  "validation": {
+    "REQUIRED": "Required.",
+    "INVALID_TYPE": "Invalid value.",
+    "TOO_SHORT": "At least {{limit}} characters.",
+    "TOO_LONG": "At most {{limit}} characters.",
+    "TOO_LONG_BYTES": "Too long (maximum {{limit}} bytes).",
+    "TOO_SMALL": "Must be at least {{limit}}.",
+    "TOO_BIG": "Must be at most {{limit}}.",
+    "TOO_FEW": "At least {{limit}} items.",
+    "TOO_MANY": "At most {{limit}} items.",
+    "INVALID_EMAIL": "Enter a valid email address.",
+    "INVALID_FORMAT": "Invalid format.",
+    "UNKNOWN_FIELD": "Unknown field.",
+    "INVALID_VALUE": "Invalid value.",
+    "USERNAME_CHARACTERS": "Lowercase letters, digits, _ . - only, starting with a letter.",
+    "USERNAME_RESERVED": "This username is reserved.",
+    "PASSWORD_NEEDS_SPECIAL": "Add at least one special character (not a letter or digit).",
+    "EMAIL_TAKEN": "This email is already used.",
+    "USERNAME_TAKEN": "This username is already taken.",
+    "WRONG_PASSWORD": "Wrong password.",
+    "AT_LEAST_ONE_FIELD": "Change at least one field.",
+    "EXACTLY_ONE_TARGET": "Choose exactly one thing to report.",
+    "PRICE_RANGE": "The minimum price must not be above the maximum.",
+    "INVALID_CHARACTER": "Contains a character that is not allowed.",
+    "INVALID_CODE": "Enter the 6 digits.",
+    "WRONG_CONFIRMATION": "The text you typed does not match."
+  },
+  "auth": {
+    "fields": {
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "newEmail": "New email"
+    },
+    "rules": {
+      "length": "At least {{limit}} characters",
+      "special": "At least one special character (not a letter or digit)",
+      "bytes": "At most {{limit}} bytes",
+      "met": "done",
+      "notMet": "not yet"
+    },
+    "signup": {
+      "title": "Create your account",
+      "submit": "Sign up",
+      "usernameHint": "3–20 characters: lowercase letters, digits, _ . -, starting with a letter.",
+      "haveAccount": "Already have an account?",
+      "success": "Welcome to jotia!",
+      "subtitle": "Join for free and start selling in a minute."
+    },
+    "login": {
+      "title": "Log in",
+      "submit": "Log in",
+      "noAccount": "No account yet?",
+      "success": "Welcome back, {{username}}.",
+      "banReason": "Reason: {{reason}}",
+      "subtitle": "Good to see you again."
+    },
+    "sessions": {
+      "title": "Where you are logged in",
+      "intro": "Each browser or device you logged in from. Log out the ones you do not recognize.",
+      "current": "This browser",
+      "lastActive": "Last active: {{date}}",
+      "unknownBrowser": "Unknown browser",
+      "logout": "Log out",
+      "logoutOthers": "Log out all other browsers",
+      "ended": "Browser logged out.",
+      "endedOthers": "All other browsers were logged out."
+    },
+    "password": {
+      "title": "Change password",
+      "intro": "Changing it logs you out everywhere else.",
+      "submit": "Change password",
+      "success": "Password changed. Other browsers were logged out."
+    },
+    "email": {
+      "title": "Change email",
+      "current": "Current email: {{email}}",
+      "submit": "Change email",
+      "success": "Email changed."
+    },
+    "fortyTwoNotice": "You log in with your 42 account, so there is no password or email to manage here."
+  },
+  "conditions": {
+    "NEW": "New",
+    "LIKE_NEW": "Like new",
+    "GOOD": "Good",
+    "FAIR": "Fair",
+    "FOR_PARTS": "For parts"
+  },
+  "statuses": {
+    "AVAILABLE": "Available",
+    "RESERVED": "Reserved",
+    "SOLD": "Sold",
+    "REMOVED": "Removed"
+  },
+  "ui": {
+    "negotiable": "Negotiable",
+    "optional": "optional",
+    "loading": "Loading",
+    "avatarOf": "Avatar of {{name}}",
+    "defaultAvatar": "Default avatar",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}"
+    }
+  },
+  "layout": {
+    "searchLabel": "Search jotia",
+    "searchPlaceholder": "What are you looking for today?",
+    "searchButton": "Search",
+    "sell": "Sell",
+    "messages": "Messages",
+    "favorites": "Favorites",
+    "notifications": "Notifications",
+    "home": "Home",
+    "accountMenu": "Account menu",
+    "account": "Account",
+    "myProfile": "My profile",
+    "myListings": "My listings",
+    "settings": "Settings",
+    "security": "Security",
+    "reports": "Moderation: reports",
+    "adminUsers": "Administration: users",
+    "login": "Log in",
+    "signup": "Sign up",
+    "logout": "Log out",
+    "loggedOut": "You are logged out.",
+    "mainNav": "Main navigation",
+    "mobileNav": "Quick navigation",
+    "footerNav": "Legal",
+    "rights": "© {{year}} jotia · A student project (42)",
+    "apiKeys": "API keys",
+    "users": "Users",
+    "sellItem": "Sell an item"
+  },
+  "home": {
+    "heroTitle": "Treasures waiting for a second life.",
+    "heroText": "Your favorite marketplace, with the soul of a Moroccan souk. Buy smart, negotiate directly, and sell what you no longer use across Morocco.",
+    "categoriesTitle": "Browse by category",
+    "emptyTitle": "No listings yet",
+    "emptyText": "New listings will appear here. Be the first to sell something!",
+    "emptyAction": "Sell an item",
+    "eyebrow": "Morocco’s modern souk",
+    "feedTitle": "Fresh finds",
+    "allCategories": "All categories",
+    "allMorocco": "All Morocco",
+    "moreFilters": "More filters",
+    "loadMore": "Show more",
+    "feedEnd": "You've seen every listing.",
+    "emptyFilteredText": "Nothing here for now. Try another category or city.",
+    "explore": "Explore finds",
+    "photoCredit": "Zellige photo:",
+    "photoPlace": "fountain in the Jardins d’Essais, Rabat",
+    "feedTitleIn": "Fresh finds in {{city}}",
+    "categoryIn": "{{category}} in {{city}}",
+    "allConditions": "All conditions",
+    "conditionFilter": "Condition",
+    "promiseTitle": "Why jotia",
+    "promise1Title": "Buy smart, near you",
+    "promise1Text": "Meet the seller in your city and check the item in person before paying.",
+    "promise2Title": "Negotiate like in the souk",
+    "promise2Text": "Talk price directly with the seller in the built-in chat, without sharing your phone number.",
+    "promise3Title": "Give objects a second life",
+    "promise3Text": "Turn what you no longer use into cash: publishing a listing takes a minute."
+  },
+  "categories": {
+    "phones": "Phones & tablets",
+    "computers": "Computers & accessories",
+    "electronics": "TV, audio & cameras",
+    "gaming": "Video games & consoles",
+    "appliances": "Home appliances",
+    "furniture": "Furniture & decoration",
+    "clothing": "Clothing & shoes",
+    "kids": "Baby & kids",
+    "sports": "Sports & leisure",
+    "books": "Books, music & films",
+    "vehicles": "Vehicles & bikes",
+    "tools": "DIY & garden",
+    "collectibles": "Antiques & collectibles",
+    "other": "Other"
+  },
+  "cities": {
+    "agadir": "Agadir",
+    "al_hoceima": "Al Hoceima",
+    "benguerir": "Benguerir",
+    "beni_mellal": "Beni Mellal",
+    "berkane": "Berkane",
+    "berrechid": "Berrechid",
+    "casablanca": "Casablanca",
+    "chefchaouen": "Chefchaouen",
+    "dakhla": "Dakhla",
+    "el_jadida": "El Jadida",
+    "errachidia": "Errachidia",
+    "essaouira": "Essaouira",
+    "fes": "Fez",
+    "guelmim": "Guelmim",
+    "ifrane": "Ifrane",
+    "inezgane": "Inezgane",
+    "kenitra": "Kenitra",
+    "khemisset": "Khemisset",
+    "khouribga": "Khouribga",
+    "ksar_el_kebir": "Ksar El Kebir",
+    "laayoune": "Laayoune",
+    "larache": "Larache",
+    "marrakech": "Marrakech",
+    "meknes": "Meknes",
+    "mohammedia": "Mohammedia",
+    "nador": "Nador",
+    "ouarzazate": "Ouarzazate",
+    "oujda": "Oujda",
+    "rabat": "Rabat",
+    "safi": "Safi",
+    "sale": "Sale",
+    "settat": "Settat",
+    "sidi_kacem": "Sidi Kacem",
+    "sidi_slimane": "Sidi Slimane",
+    "tanger": "Tangier",
+    "taroudant": "Taroudant",
+    "taza": "Taza",
+    "temara": "Temara",
+    "tetouan": "Tetouan",
+    "tiznit": "Tiznit",
+    "other": "Other"
+  },
+  "legal": {
+    "updatedOn": "Last updated: {{date}}",
+    "backHome": "Back to the home page",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "This page explains, in plain words, what jotia stores about you, why, for how long, and how to delete it. We only keep what the service needs to work.",
+      "sections": [
+        {
+          "title": "Who we are",
+          "body": [
+            "jotia is a used-goods marketplace for Morocco, built by a team of students as a school project (42, ft_transcendence). The team is responsible for the data described here.",
+            "jotia does not sell your data, does not show advertising and does not use trackers or analytics services."
+          ],
+          "items": []
+        },
+        {
+          "title": "Your account",
+          "body": ["When you create an account we store:"],
+          "items": [
+            "your username (public), your bio (public, optional), your avatar (public, optional), the language you chose and your role (user, moderator, administrator);",
+            "for an email account: your email address (visible only to you) and a bcrypt hash of your password. We never store the password itself and we cannot read it;",
+            "for a 42 account: your 42 user ID, used only to recognise you the next time. We do not store your email address, and we do not download your 42 picture;",
+            "the date you joined, and, if it applies, the date of a ban and its reason."
+          ]
+        },
+        {
+          "title": "Sessions and cookies",
+          "body": [
+            "We only use essential cookies, so there is no cookie banner: the session cookie that keeps you logged in (httpOnly, secure, same-site), and your language choice, which is kept in your browser.",
+            "For each session we store a hash of its token (never the token itself), a short description of your browser, the time of your last activity and the creation date. A session lasts 7 days after your last activity and 30 days at most. You can see your sessions in Settings → Security and close any of them."
+          ],
+          "items": []
+        },
+        {
+          "title": "Two-factor authentication",
+          "body": ["If you turn on two-factor authentication we store:"],
+          "items": [
+            "your authenticator secret, encrypted;",
+            "your 10 backup codes, stored only as hashes (we cannot show them again);",
+            "the last accepted code step, to prevent a code from being used twice."
+          ]
+        },
+        {
+          "title": "Listings and photos",
+          "body": [
+            "Your listings (title, description, price, condition, category, city, status) and their photos are public. Photos are re-encoded when you upload them, which removes hidden data such as the location (GPS) and the camera model. When a listing is removed, its photo files are deleted."
+          ],
+          "items": []
+        },
+        {
+          "title": "Messages",
+          "body": [
+            "Messages and attached files (images or PDF) are visible only to the two people in the conversation. Nobody at jotia reads private chats, moderators and administrators included. You can delete a conversation from your own inbox, and you can delete a file you sent."
+          ],
+          "items": []
+        },
+        {
+          "title": "Friends, favorites, ratings and reports",
+          "body": ["To make the service work we also store:"],
+          "items": [
+            "your friend requests and friendships, and the people you blocked (only visible to you);",
+            "your favorite listings (only visible to you);",
+            "the ratings you give to sellers, with an optional comment (public on the seller profile);",
+            "the reports you send about a listing or a user. Moderators can read them to take a decision."
+          ]
+        },
+        {
+          "title": "Notifications, logs and API keys",
+          "body": ["Behind the scenes we keep:"],
+          "items": [
+            "your notifications (the bell). They contain a type and a few non-personal details, and they are deleted automatically after 90 days;",
+            "if you create API keys: only a hash of each key and its name (the key is shown once, then we cannot recover it);",
+            "an audit log of staff actions (bans, role changes, removed listings, and so on), kept to hold the staff accountable;",
+            "technical server logs to find bugs. They never contain passwords, tokens, cookies or API keys."
+          ]
+        },
+        {
+          "title": "Backups",
+          "body": [
+            "If backups are enabled on the server, a nightly copy of the database and of the uploaded files is made and the last 7 copies are kept. Data you delete therefore disappears from backups within 7 days."
+          ],
+          "items": []
+        },
+        {
+          "title": "Deleting your account",
+          "body": [
+            "You can delete your account in Settings (a confirmation is required). Deleting means anonymising:"
+          ],
+          "items": [
+            "wiped: your name, email address, avatar, password, 42 link, two-factor data, uploaded chat files, friends, favorites and API keys; all your sessions are closed and your active listings are removed;",
+            "kept: the account row, shown as \"Deleted user\", so that the conversations, ratings and notifications of other people stay consistent. Nothing that identifies you remains on it."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "body": [
+            "jotia follows Moroccan law 09-08 on the protection of individuals with regard to the processing of personal data (supervised by the CNDP). You have the right to access your data, to correct it, and to object to its processing. Most of this is available directly in your profile and settings.",
+            "For anything else, or if you think your data is not handled correctly, contact the jotia team by writing to an administrator through the site or through the contact given in the project README. You can also complain to the CNDP."
+          ],
+          "items": []
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of service",
+      "intro": "By using jotia you accept these terms. They are short on purpose: be honest, be respectful, and sell only what is allowed.",
+      "sections": [
+        {
+          "title": "Who can use jotia",
+          "body": [
+            "Anyone can browse and search without an account. To sell, chat or save favorites you need an account. You must give true information, keep your login private and use only one account for yourself. You are responsible for what happens under your account."
+          ],
+          "items": []
+        },
+        {
+          "title": "Rules of conduct",
+          "body": ["When you use jotia you agree to:"],
+          "items": [
+            "describe your items honestly, with a fair price and your own photos or photos that you have the right to use;",
+            "be respectful in chats: no insults, harassment, threats, hate speech or spam;",
+            "not try to cheat, to impersonate someone, or to attack or disturb the service;",
+            "report anything that breaks these rules, using the report button on listings and profiles."
+          ]
+        },
+        {
+          "title": "Forbidden items",
+          "body": [
+            "The following can never be listed. A listing that breaks this rule is removed:"
+          ],
+          "items": [
+            "weapons;",
+            "drugs and medicines;",
+            "alcohol and tobacco;",
+            "counterfeit goods;",
+            "stolen goods;",
+            "live animals;",
+            "adult content;",
+            "official documents (ID cards, diplomas, passports);",
+            "dangerous products."
+          ]
+        },
+        {
+          "title": "Reports and moderation",
+          "body": [
+            "Any user can report a listing or a user (scam, forbidden item, offensive content, other). Moderators read the report, then dismiss it or act: they can remove a listing with a written reason, or ban a user. Every staff action is recorded in an audit log. Moderators never read private chats."
+          ],
+          "items": []
+        },
+        {
+          "title": "Sales happen between users",
+          "body": [
+            "jotia only connects buyers and sellers. The sale is an agreement between them: jotia is not a party to it, does not handle payments or delivery, and does not check the items. Meet in a safe public place, check the item before paying, and never send money in advance to a stranger."
+          ],
+          "items": []
+        },
+        {
+          "title": "Bans",
+          "body": [
+            "A user who breaks these terms can be banned by a moderator or an administrator. A ban blocks the account immediately and the reason is shown to the user when they try to log in."
+          ],
+          "items": []
+        },
+        {
+          "title": "No warranty",
+          "body": [
+            "jotia is a student project provided as it is, without any warranty. We do our best to keep it available and your data safe, but we cannot guarantee that it will always work, and we are not responsible for losses resulting from its use or from a transaction between users."
+          ],
+          "items": []
+        },
+        {
+          "title": "Changes to these terms",
+          "body": [
+            "We can update these terms and the privacy policy. The date at the top of each page shows the last update. Continuing to use jotia after a change means you accept it. Your personal data is described in the privacy policy."
+          ],
+          "items": []
+        }
+      ]
+    }
+  },
+  "profile": {
+    "viewPublic": "View my public profile",
+    "edit": "Edit profile",
+    "memberSince": "Member since {{date}}",
+    "noRatings": "No ratings yet",
+    "noBio": "This member has not written a bio yet.",
+    "listings": "Listings",
+    "noListings": "No listings yet",
+    "noListingsText": "Items this member sells will appear here.",
+    "avatar": {
+      "title": "Profile photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "hint": "JPEG, PNG or WebP, 5 MB at most.",
+      "uploading": "Uploading photo",
+      "saved": "Photo updated.",
+      "removed": "Photo removed.",
+      "badType": "Choose a JPEG, PNG or WebP picture.",
+      "tooLarge": "This picture is larger than 5 MB."
+    },
+    "form": {
+      "title": "About you",
+      "username": "Username",
+      "usernameHint": "Your old profile address stops working when you change it.",
+      "bio": "Bio",
+      "bioCount": "{{count}} / {{max}}",
+      "save": "Save changes",
+      "saved": "Profile saved."
+    }
+  },
+  "chat": {
+    "inboxLabel": "Your conversations",
+    "empty": {
+      "title": "No messages yet",
+      "text": "When you contact a seller, or someone writes to you, the conversation appears here.",
+      "action": "Browse listings"
+    },
+    "selectConversation": "Choose a conversation to read it.",
+    "deletedUser": "Deleted user",
+    "you": "You: {{text}}",
+    "fileMessage": "File",
+    "unreadBadge": "{{count}} unread",
+    "unreadNav": "Messages, {{count}} unread",
+    "starting": "Opening the conversation…",
+    "startFailedTitle": "This conversation could not be opened",
+    "backToInbox": "Back to messages",
+    "viewListing": "View the listing",
+    "conversationWith": "Conversation with {{name}}",
+    "deleteConversation": "Delete conversation",
+    "deleteTitle": "Delete this conversation?",
+    "deleteText": "It disappears from your messages only. The other person keeps it, and it comes back if they write again.",
+    "deleteConfirm": "Delete",
+    "cancel": "Cancel",
+    "deleted": "Conversation deleted.",
+    "readOnly": {
+      "LISTING_REMOVED": "This listing was removed: you can read the conversation but no longer write in it.",
+      "OTHER_USER_DELETED": "This account was deleted: you can read the conversation but no longer write in it.",
+      "OTHER_USER_BANNED": "This account is suspended: you can read the conversation but no longer write in it.",
+      "BLOCKED": "You can no longer exchange messages with this person.",
+      "UNKNOWN": "You can no longer write in this conversation."
+    },
+    "messageList": "Messages",
+    "emptyThread": "No messages yet. Say hello!",
+    "loadOlder": "Load older messages",
+    "loadingOlder": "Loading…",
+    "composer": {
+      "label": "Write a message",
+      "placeholder": "Write a message…",
+      "send": "Send",
+      "counter": "{{count}} / {{max}}",
+      "attach": "Attach a file",
+      "attachHint": "JPEG, PNG, WebP or PDF, 5 MB at most",
+      "disabled": "You cannot write in this conversation."
+    },
+    "upload": {
+      "fileTooBig": "This file is larger than 5 MB.",
+      "fileType": "Only JPEG, PNG, WebP and PDF files can be sent.",
+      "progress": "Sending {{name}}: {{percent}}%",
+      "cancel": "Cancel the upload"
+    },
+    "attachment": {
+      "openImage": "Open the picture {{name}}",
+      "openPdf": "Open the PDF {{name}}",
+      "pdf": "PDF",
+      "deletedFile": "File deleted",
+      "delete": "Delete this file",
+      "deleteTitle": "Delete this file?",
+      "deleteText": "The file is removed for both of you. This cannot be undone.",
+      "deleteConfirm": "Delete the file",
+      "toastDeleted": "File deleted."
+    }
+  },
+  "friends": {
+    "online": "online",
+    "offline": "offline",
+    "since": "Friends since {{date}}",
+    "tabs": {
+      "label": "Friends sections",
+      "friends": "Friends",
+      "requests": "Requests",
+      "requestsCount": "Requests ({{count}})",
+      "blocked": "Blocked"
+    },
+    "incoming": "Requests received",
+    "outgoing": "Requests sent",
+    "add": "Add friend",
+    "accept": "Accept",
+    "decline": "Decline",
+    "cancelRequest": "Cancel request",
+    "remove": "Remove friend",
+    "block": "Block",
+    "unblock": "Unblock",
+    "keep": "Cancel",
+    "removeTitle": "Remove this friend?",
+    "removeText": "{{name}} will no longer be in your friends and will be told.",
+    "blockTitle": "Block this member?",
+    "blockText": "{{name}} will be removed from your friends and cannot send you requests. They are not told.",
+    "sectionTitle": "Friends",
+    "sectionEmpty": "No friends yet.",
+    "empty": {
+      "friendsTitle": "No friends yet",
+      "friendsText": "Open a member's profile and press \"Add friend\".",
+      "requestsTitle": "No friend requests",
+      "requestsText": "Requests you send and receive appear here.",
+      "blockedTitle": "Nobody blocked",
+      "blockedText": "Members you block appear here. You can unblock them at any time."
+    },
+    "toast": {
+      "requestSent": "Friend request sent.",
+      "nowFriends": "You are now friends.",
+      "accepted": "Friend request accepted.",
+      "declined": "Friend request declined.",
+      "cancelled": "Friend request cancelled.",
+      "removed": "Friend removed.",
+      "blocked": "Member blocked.",
+      "unblocked": "Member unblocked."
+    }
+  },
+  "listings": {
+    "cancel": "Cancel",
+    "form": {
+      "title": "Title",
+      "description": "Description",
+      "count": "{{count}} / {{max}}",
+      "price": "Price",
+      "priceHint": "In Moroccan dirhams (MAD), whole numbers.",
+      "negotiable": "Price is negotiable",
+      "condition": "Condition",
+      "category": "Category",
+      "city": "City",
+      "choose": "Choose…"
+    },
+    "sell": {
+      "lead": "Describe what you sell. You can add photos right after.",
+      "submit": "Continue",
+      "created": "Listing published.",
+      "photosLead": "Your listing is online. Add photos to sell faster (optional).",
+      "finish": "See my listing"
+    },
+    "edit": {
+      "submit": "Save changes",
+      "saved": "Listing saved."
+    },
+    "photos": {
+      "title": "Photos",
+      "hint": "Up to {{max}} photos (JPEG, PNG or WebP, 5 MB each). The first one is the cover.",
+      "count": "{{count}} / {{max}}",
+      "add": "Add photos",
+      "full": "Photo limit reached",
+      "cover": "Cover",
+      "alt": "Photo {{n}}",
+      "remove": "Remove photo {{n}}",
+      "removeShort": "Remove",
+      "removed": "Photo removed.",
+      "dismiss": "Dismiss",
+      "uploading": "Uploading {{name}}",
+      "badType": "{{name}}: choose a JPEG, PNG or WebP picture.",
+      "tooLarge": "{{name}} is larger than 5 MB.",
+      "added": "Photo added."
+    },
+    "detail": {
+      "description": "Description",
+      "seller": "Seller",
+      "contact": "Contact the seller",
+      "favoriteAdd": "Save",
+      "favoriteRemove": "Saved",
+      "favoriteAdded": "Added to your favorites.",
+      "favoriteRemoved": "Removed from your favorites.",
+      "noPhoto": "No photo for this listing",
+      "photoOf": "{{title}}, photo {{n}} of {{total}}",
+      "thumbnails": "Photos",
+      "showPhoto": "Show photo {{n}} of {{total}}",
+      "ownerOnly": {
+        "SOLD": "This listing is sold. Only you can still see it.",
+        "REMOVED": "This listing is removed. Only you can still see it."
+      }
+    },
+    "owner": {
+      "title": "Manage your listing",
+      "edit": "Edit",
+      "reserve": "Mark as reserved",
+      "makeAvailable": "Make available again",
+      "markSold": "Mark as sold",
+      "remove": "Remove",
+      "reservedDone": "Listing reserved.",
+      "availableDone": "Listing available again.",
+      "soldDone": "Listing marked as sold.",
+      "removedDone": "Listing removed."
+    },
+    "sold": {
+      "title": "Mark as sold",
+      "text": "This cannot be undone. Who bought it?",
+      "buyer": "Buyer",
+      "noCandidates": "Nobody wrote to you about this item yet.",
+      "outside": "Sold outside jotia",
+      "confirm": "Confirm sale"
+    },
+    "remove": {
+      "title": "Remove this listing?",
+      "text": "The listing disappears for everybody, its photos are deleted and people who saved it are told. This cannot be undone.",
+      "confirm": "Remove"
+    },
+    "mine": {
+      "tabs": "Listing status",
+      "new": "Sell an item",
+      "empty": {
+        "AVAILABLE": "No available listings",
+        "RESERVED": "No reserved listings",
+        "SOLD": "No sold listings",
+        "REMOVED": "No removed listings"
+      }
+    },
+    "favorites": {
+      "emptyTitle": "No favorites yet",
+      "emptyText": "Save listings you like and find them here.",
+      "browse": "Browse listings"
+    }
+  },
+  "search": {
+    "searchLabel": "Search listings",
+    "searchPlaceholder": "What are you looking for?",
+    "filters": "Filters",
+    "filtersCount": "Filters ({{count}})",
+    "filtersTitle": "Filter listings",
+    "showResults": "Show results",
+    "clear": "Clear filters",
+    "category": "Category",
+    "city": "City",
+    "condition": "Condition",
+    "minPrice": "Minimum price (MAD)",
+    "maxPrice": "Maximum price (MAD)",
+    "sort": "Sort by",
+    "all": "All",
+    "sorts": {
+      "newest": "Newest first",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low"
+    },
+    "results_zero": "{{count}} results",
+    "results_one": "{{count}} result",
+    "results_two": "{{count}} results",
+    "results_few": "{{count}} results",
+    "results_many": "{{count}} results",
+    "results_other": "{{count}} results",
+    "noResults": "No results",
+    "emptyTitle": "No listings found",
+    "emptyText": "Try other words or remove some filters.",
+    "resultsLabel": "Search results",
+    "updating": "Updating results…"
+  },
+  "apiKeys": {
+    "intro": "API keys let your own scripts read and manage your listings. Keep them secret, like a password. You can have 3 active keys.",
+    "docsLink": "API documentation (opens in a new tab)",
+    "howTo": "How to use a key",
+    "howToText": "Send the key in the X-API-Key header. Limit: 60 requests per minute per key.",
+    "listTitle": "Your keys",
+    "empty": "You have no API key yet.",
+    "prefix": "Starts with",
+    "created": "Created {{date}}",
+    "lastUsed": "Last used {{date}}",
+    "neverUsed": "Never used",
+    "revoked": "Revoked",
+    "active": "Active",
+    "revoke": "Revoke",
+    "revokeTitle": "Revoke this key?",
+    "revokeText": "The key \"{{name}}\" will stop working immediately. This cannot be undone.",
+    "revokeConfirm": "Revoke key",
+    "cancel": "Cancel",
+    "revokedToast": "Key revoked.",
+    "createTitle": "Create a key",
+    "name": "Key name",
+    "nameHint": "For example: \"my price script\".",
+    "create": "Create key",
+    "limitReached": "You have 3 active keys, the maximum. Revoke one to create another.",
+    "shownTitle": "Your new API key",
+    "shownWarning": "Copy this key now. For your safety it will not be shown again.",
+    "copy": "Copy",
+    "copied": "Copied.",
+    "copyFailed": "Could not copy automatically: the key is selected, press Ctrl+C.",
+    "done": "I have copied it, close",
+    "createdToast": "Key created.",
+    "keyLabel": "Your key"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "panelTitle": "Notifications",
+    "bellLabel_zero": "Notifications",
+    "bellLabel_one": "1 unread notification",
+    "bellLabel_two": "{{count}} unread notifications",
+    "bellLabel_few": "{{count}} unread notifications",
+    "bellLabel_many": "{{count}} unread notifications",
+    "bellLabel_other": "{{count}} unread notifications",
+    "bellLabelMax": "More than 99 unread notifications",
+    "seeAll": "See all notifications",
+    "empty": {
+      "title": "No notifications yet",
+      "text": "When something happens to your listings, chats or friends, it shows up here."
+    },
+    "loadFailed": "Could not load your notifications.",
+    "markRead": "Mark as read",
+    "markAllRead": "Mark all as read",
+    "delete": "Delete",
+    "unread": "Unread",
+    "deletedUser": "Deleted user",
+    "someone": "Someone",
+    "unknownBrowser": "a new browser",
+    "reason": "Reason: {{reason}}",
+    "toast": {
+      "allRead": "All notifications marked as read.",
+      "deleted": "Notification deleted."
+    },
+    "roles": {
+      "USER": "user",
+      "MODERATOR": "moderator",
+      "ADMIN": "admin",
+      "SUPER_ADMIN": "super admin"
+    },
+    "fields": {
+      "username": "username",
+      "bio": "bio",
+      "avatar": "photo"
+    },
+    "LISTING_CREATED": "{{actor}} published “{{title}}”.",
+    "LISTING_PRICE_CHANGED": "{{actor}} changed the price of “{{title}}” from {{oldPrice}} to {{newPrice}}.",
+    "LISTING_RESERVED": "{{actor}} reserved “{{title}}”.",
+    "LISTING_AVAILABLE_AGAIN": "“{{title}}” is available again.",
+    "LISTING_SOLD": "“{{title}}” was sold.",
+    "LISTING_REMOVED": "“{{title}}” was removed by its seller.",
+    "LISTING_SOLD_TO_YOU": "{{actor}} sold you “{{title}}”. You can rate the seller.",
+    "LISTING_REMOVED_BY_MODERATOR": "“{{title}}” was removed by a moderator.",
+    "NEW_MESSAGES_zero": "{{count}} new messages from {{actor}} about “{{title}}”.",
+    "NEW_MESSAGES_one": "{{count}} new message from {{actor}} about “{{title}}”.",
+    "NEW_MESSAGES_two": "{{count}} new messages from {{actor}} about “{{title}}”.",
+    "NEW_MESSAGES_few": "{{count}} new messages from {{actor}} about “{{title}}”.",
+    "NEW_MESSAGES_many": "{{count}} new messages from {{actor}} about “{{title}}”.",
+    "NEW_MESSAGES_other": "{{count}} new messages from {{actor}} about “{{title}}”.",
+    "CHAT_FILE_DELETED": "{{actor}} deleted a file in your chat about “{{title}}”.",
+    "FRIEND_REQUEST_RECEIVED": "{{actor}} sent you a friend request.",
+    "FRIEND_REQUEST_ACCEPTED": "{{actor}} accepted your friend request.",
+    "FRIEND_REMOVED": "{{actor}} removed you from their friends.",
+    "RATING_RECEIVED": "{{actor}} rated you {{stars}} out of 5 for “{{title}}”.",
+    "REPORT_CREATED": "A new report needs a moderator.",
+    "REPORT_HANDLED": "A moderator handled your report. Thank you.",
+    "ROLE_CHANGED": "Your role is now: {{role}}.",
+    "PROFILE_EDITED_BY_STAFF": "A staff member edited your profile ({{fields}}).",
+    "TWO_FACTOR_ENABLED": "Two-factor authentication was turned on for your account.",
+    "TWO_FACTOR_DISABLED": "Two-factor authentication was turned off for your account.",
+    "TWO_FACTOR_RESET_BY_ADMIN": "An administrator reset your two-factor authentication.",
+    "API_KEY_CREATED": "The API key “{{name}}” was created.",
+    "API_KEY_REVOKED": "The API key “{{name}}” was revoked.",
+    "NEW_LOGIN": "New login to your account from {{browser}}. Not you? Change your password."
+  },
+  "twoFactor": {
+    "title": "Two-factor authentication",
+    "intro": "Protect your account with a 6-digit code from an authenticator app (Google Authenticator, Aegis, 1Password…). You will enter it after your password at every login.",
+    "useAppCode": "Use the code from my app instead",
+    "useBackupCode": "Use a backup code instead",
+    "codeLabel": "6-digit code",
+    "codeHint": "Open your authenticator app and type the current code.",
+    "backupCodeLabel": "Backup code",
+    "backupCodeHint": "One of the 8-character codes you saved. Each works only once.",
+    "cancel": "Cancel",
+    "login": {
+      "title": "Two-factor verification",
+      "intro": "Enter the code shown by your authenticator app to finish logging in.",
+      "submit": "Verify"
+    },
+    "enable": {
+      "button": "Turn on two-factor authentication",
+      "title": "Set up your authenticator app",
+      "scan": "Scan this QR code with your authenticator app.",
+      "qrAlt": "QR code to add jotia to your authenticator app",
+      "orKey": "Cannot scan? Type this key in the app:",
+      "copyKey": "Copy key",
+      "keyCopied": "Key copied.",
+      "submit": "Confirm and turn on"
+    },
+    "status": {
+      "on": "On",
+      "off": "Off",
+      "since": "Since {{date}}",
+      "codesLeft_zero": "{{count}} backup codes left.",
+      "codesLeft_one": "1 backup code left.",
+      "codesLeft_two": "{{count}} backup codes left.",
+      "codesLeft_few": "{{count}} backup codes left.",
+      "codesLeft_many": "{{count}} backup codes left.",
+      "codesLeft_other": "{{count}} backup codes left."
+    },
+    "codes": {
+      "title": "Your backup codes",
+      "intro": "Keep these 10 codes somewhere safe. Each one works once if you lose your phone. They are shown only now.",
+      "copy": "Copy",
+      "copyFailed": "Could not copy. Select the text and copy it by hand.",
+      "copied": "Backup codes copied.",
+      "download": "Download (.txt)",
+      "saved": "I saved them",
+      "fileHeader": "jotia backup codes: each one works once"
+    },
+    "regenerate": {
+      "button": "New backup codes",
+      "title": "Get new backup codes",
+      "intro": "The old codes will stop working. Enter the current code of your app.",
+      "submit": "Generate new codes"
+    },
+    "disable": {
+      "button": "Turn off",
+      "title": "Turn off two-factor authentication",
+      "intro": "Enter a current code or a backup code to confirm.",
+      "submit": "Turn off"
+    },
+    "toast": {
+      "enabled": "Two-factor authentication is on.",
+      "disabled": "Two-factor authentication is off.",
+      "regenerated": "New backup codes created."
+    },
+    "wrongCodeLeft_zero": "Wrong code. {{count}} attempts left.",
+    "wrongCodeLeft_one": "Wrong code. 1 attempt left.",
+    "wrongCodeLeft_two": "Wrong code. {{count}} attempts left.",
+    "wrongCodeLeft_few": "Wrong code. {{count}} attempts left.",
+    "wrongCodeLeft_many": "Wrong code. {{count}} attempts left.",
+    "wrongCodeLeft_other": "Wrong code. {{count}} attempts left."
+  },
+  "admin": {
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No",
+    "rankTooLow": "Your role is too low to do this to this person. You can only act on people below your own role.",
+    "deletedUser": "Deleted user",
+    "forbidden": {
+      "title": "Staff only",
+      "text": "Your role does not give access to this page."
+    },
+    "roles": {
+      "USER": "User",
+      "MODERATOR": "Moderator",
+      "ADMIN": "Admin",
+      "SUPER_ADMIN": "Super admin"
+    },
+    "status": {
+      "active": "Active",
+      "banned": "Banned",
+      "deleted": "Deleted"
+    },
+    "users": {
+      "auditLink": "Audit log",
+      "search": "Search by username",
+      "searchPlaceholder": "Starts with…",
+      "role": "Role",
+      "anyRole": "All roles",
+      "status": "Status",
+      "anyStatus": "All statuses",
+      "empty": "No user matches these filters.",
+      "created": "Joined {{date}}",
+      "count_zero": "No users",
+      "count_one": "1 user",
+      "count_two": "{{count}} users",
+      "count_few": "{{count}} users",
+      "count_many": "{{count}} users",
+      "count_other": "{{count}} users",
+      "listings_zero": "no listings",
+      "listings_one": "1 listing",
+      "listings_two": "{{count}} listings",
+      "listings_few": "{{count}} listings",
+      "listings_many": "{{count}} listings",
+      "listings_other": "{{count}} listings"
+    },
+    "user": {
+      "back": "Back to users",
+      "notFound": "This user does not exist.",
+      "bannedOn": "Banned on {{date}}",
+      "banReason": "Reason",
+      "email": "Email",
+      "account": "Account type",
+      "provider": {
+        "EMAIL": "Email and password",
+        "FORTY_TWO": "42 login"
+      },
+      "created": "Member since",
+      "twoFactor": "Two-factor authentication",
+      "listings": "Listings",
+      "reports": "Reports against this user",
+      "bio": "Bio",
+      "actions": "Actions",
+      "ban": "Ban",
+      "unban": "Unban",
+      "edit": "Edit profile",
+      "changeRole": "Change role",
+      "delete": "Delete account",
+      "noActions": "You cannot act on this user: their role is not below yours, or the account is deleted.",
+      "history": "Recent staff actions on this user",
+      "noHistory": "No staff action yet.",
+      "resetTwoFactor": "Reset two-factor authentication",
+      "resetTwoFactorDone": "Two-factor authentication was reset. The user has been told."
+    },
+    "ban": {
+      "title": "Ban {{name}}",
+      "text": "The user is logged out everywhere and cannot log in until you unban them. Nothing is deleted.",
+      "reason": "Reason",
+      "reasonHint": "Shown to the user when they try to log in. Required, 500 characters at most.",
+      "confirm": "Ban this user",
+      "done": "User banned."
+    },
+    "unban": {
+      "done": "User unbanned."
+    },
+    "edit": {
+      "title": "Edit {{name}}",
+      "text": "You can change the username, the bio, or remove the photo. The user is notified. Email, password and two-factor settings can never be edited.",
+      "username": "Username",
+      "bio": "Bio",
+      "removeAvatar": "Remove the profile photo",
+      "save": "Save changes",
+      "done": "Profile updated."
+    },
+    "role": {
+      "title": "Change the role of {{name}}",
+      "text": "Current role: {{role}}. You can only give roles below your own. The user is notified.",
+      "newRole": "New role",
+      "confirm": "Change role",
+      "done": "Role changed."
+    },
+    "delete": {
+      "title": "Delete {{name}}",
+      "warning": "This cannot be undone.",
+      "wiped": "Wiped: name, email, photo, password, 42 link, two-factor and files sent in chats.",
+      "removed": "Removed: active listings, friends, favorites, API keys, sessions.",
+      "kept": "Kept: the account row as “Deleted user”, so other people’s chats and ratings stay intact.",
+      "typeToConfirm": "Type “{{name}}” to confirm",
+      "confirm": "Delete this account",
+      "done": "Account deleted."
+    },
+    "audit": {
+      "usersLink": "Users",
+      "action": "Action",
+      "anyAction": "All actions",
+      "clearPeople": "Clear the person filter",
+      "empty": "No entry matches these filters.",
+      "actions": {
+        "USER_BANNED": "banned",
+        "USER_UNBANNED": "unbanned",
+        "USER_EDITED": "edited the profile of",
+        "USER_DELETED": "deleted the account of",
+        "ROLE_CHANGED": "changed the role of",
+        "LISTING_REMOVED": "removed a listing of",
+        "TWO_FACTOR_RESET": "reset the two-factor setup of"
+      },
+      "fields": {
+        "username": "username",
+        "bio": "bio",
+        "avatar": "photo"
+      },
+      "keys": {
+        "reason": "Reason",
+        "previousReason": "Previous reason",
+        "oldRole": "Old role",
+        "newRole": "New role",
+        "role": "Role",
+        "fields": "Fields",
+        "oldUsername": "Old username",
+        "newUsername": "New username"
+      }
+    }
+  },
+  "account": {
+    "cancel": "Cancel",
+    "delete": {
+      "title": "Delete my account",
+      "intro": "Deleting your account is permanent.",
+      "wiped": "Wiped: your name, email, photo, password, 42 link, two-factor setup and the files you sent in chats.",
+      "removed": "Removed: your active listings, friends, favorites, API keys and every session.",
+      "stays": "What stays: your chats and ratings remain for the other people, with your name replaced by “Deleted user”. Sold listings stay as history.",
+      "superAdmin": "Super admin accounts cannot be deleted from the app.",
+      "open": "Delete my account…",
+      "dialogTitle": "Delete my account?",
+      "warning": "This cannot be undone. You will be logged out everywhere.",
+      "password": "Your password",
+      "typeUsername": "Type your username “{{name}}” to confirm",
+      "twoFactorCode": "Two-factor code",
+      "confirm": "Delete my account for good",
+      "done": "Your account has been deleted."
+    }
+  },
+  "oauth42": {
+    "button": "Log in with 42",
+    "buttonSignup": "Sign up with 42",
+    "unavailableHint": "42 login is not available on this site right now.",
+    "or": "or",
+    "unavailable": {
+      "title": "42 login unavailable",
+      "body": "42 did not answer in time, so we could not log you in. Nothing was changed. Try again in a moment, or log in with your email.",
+      "retry": "Try again",
+      "back": "Log in with email"
+    }
+  },
+  "reports": {
+    "buttonListing": "Report this listing",
+    "buttonUser": "Report this user",
+    "titleListing": "Report this listing",
+    "titleUser": "Report this user",
+    "reason": "Why are you reporting this?",
+    "reasons": {
+      "SCAM": "Scam",
+      "FORBIDDEN_ITEM": "Forbidden item",
+      "OFFENSIVE": "Offensive content",
+      "OTHER": "Other"
+    },
+    "reasonHints": {
+      "SCAM": "Fake item, money asked in advance, suspicious behavior.",
+      "FORBIDDEN_ITEM": "Something that is not allowed on jotia (weapons, drugs, stolen goods…).",
+      "OFFENSIVE": "Insults, hate, adult content or harassment.",
+      "OTHER": "Anything else: please explain below."
+    },
+    "termsLink": "See the list of forbidden items",
+    "comment": "Details",
+    "commentHint": "{{count}} / {{max}} characters. Required for \"Other\".",
+    "cancel": "Cancel",
+    "submit": "Send the report",
+    "sent": "Thanks, our moderators will review it."
+  },
+  "moderation": {
+    "intro": "Reports sent by members. Oldest first: nobody waits forever.",
+    "tabsLabel": "Report status",
+    "tabs": {
+      "OPEN": "Open",
+      "RESOLVED": "Resolved",
+      "DISMISSED": "Dismissed"
+    },
+    "filter": {
+      "label": "Reported item",
+      "all": "Listings and users",
+      "listing": "Listings",
+      "user": "Users"
+    },
+    "empty": {
+      "OPEN": "No open report. Well done!",
+      "RESOLVED": "No resolved report yet.",
+      "DISMISSED": "No dismissed report yet."
+    },
+    "count": "Reports: {{count}}",
+    "reportedBy": "Reported by {{name}}",
+    "otherReports": "Other open reports on this: {{count}}",
+    "noComment": "No comment.",
+    "seller": "Seller: {{name}}",
+    "note": "Note",
+    "noteHint": "Optional, 500 characters at most. Only moderators see it.",
+    "handled": {
+      "RESOLVED": "Resolved by {{name}} on {{date}}.",
+      "DISMISSED": "Dismissed by {{name}} on {{date}}."
+    },
+    "actions": {
+      "removeListing": "Remove the listing",
+      "banUser": "Ban the user",
+      "resolve": "Resolve",
+      "dismiss": "Dismiss"
+    },
+    "remove": {
+      "button": "Remove (moderator)",
+      "title": "Remove this listing",
+      "text": "The listing is removed for good, in any state. The seller receives your reason, people who favorited it or wrote to the seller are told, and open reports on this listing are resolved.",
+      "reason": "Reason",
+      "reasonHint": "The seller will read it. Required, 500 characters at most.",
+      "confirm": "Remove the listing",
+      "done": "Listing removed."
+    },
+    "resolve": {
+      "title": "Resolve this report",
+      "text": "The problem was handled. The reporter is told that the report was handled (nothing more).",
+      "confirm": "Mark as resolved",
+      "done": "Report resolved."
+    },
+    "dismiss": {
+      "title": "Dismiss this report",
+      "text": "Nothing to do. The reporter is told that the report was handled (nothing more).",
+      "confirm": "Dismiss the report",
+      "done": "Report dismissed."
+    }
+  },
+  "status": {
+    "title": "Service status",
+    "intro": "The state of jotia right now. This page refreshes by itself every 30 seconds.",
+    "backend": "Backend",
+    "database": "Database",
+    "connections": "Live connections",
+    "connectionsHint": "Browser tabs connected for chat and notifications.",
+    "lastBackup": "Last successful backup",
+    "ok": "Working",
+    "error": "Not working",
+    "backupAt": "{{date}} ({{ago}})",
+    "backupSize": "Size: {{size}}",
+    "backupNone": "No successful backup yet",
+    "backupOld": "Warning: the last backup is more than 2 days old.",
+    "backupMissing": "Warning: no backup has been made yet.",
+    "loadError": "The status could not be loaded. The server may be down.",
+    "retry": "Try again"
+  },
+  "ratings": {
+    "outOf": "{{stars}} out of 5",
+    "summary_zero": "{{average}} / 5 ({{total}} ratings)",
+    "summary_one": "{{average}} / 5 ({{total}} rating)",
+    "summary_two": "{{average}} / 5 ({{total}} ratings)",
+    "summary_few": "{{average}} / 5 ({{total}} ratings)",
+    "summary_many": "{{average}} / 5 ({{total}} ratings)",
+    "summary_other": "{{average}} / 5 ({{total}} ratings)",
+    "title": "Ratings",
+    "emptyTitle": "No ratings yet",
+    "emptyText": "Ratings from buyers will appear here.",
+    "rateTitle": "Rate the seller",
+    "rateText": "How did the sale with {{seller}} go? Only you can rate this sale, once.",
+    "legend": "Your rating",
+    "comment": "Comment",
+    "count": "{{count}} / {{max}}",
+    "send": "Send my rating",
+    "sending": "Sending…",
+    "chooseStars": "Choose a number of stars.",
+    "saved": "Thank you! Your rating was sent.",
+    "yourRating": "Your rating",
+    "noComment": "No comment.",
+    "by": "By {{name}}",
+    "about": "About “{{title}}”"
+  }
+}

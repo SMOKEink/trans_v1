@@ -1,0 +1,58 @@
+# The 7 alert rules. Prometheus evaluates them; Grafana shows them on its alerting page.
+# (No Alertmanager: nobody is notified. In production: Alertmanager → Slack / email.)
+groups:
+  - name: jotia
+    rules:
+      - alert: BackendDown
+        expr: up{job="backend"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: The backend does not answer Prometheus for 1 minute
+
+      - alert: DatabaseDown
+        expr: pg_up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations:
+          summary: PostgreSQL is unreachable for 1 minute
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+            / sum(rate(http_requests_total[5m])) > 0.05
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: More than 5% of requests fail with a 5xx error
+
+      - alert: SlowResponses
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))) > 1
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: 95% of requests take longer than 1 second
+
+      - alert: EventLoopBlocked
+        expr: nodejs_eventloop_lag_p99_seconds > 0.2
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: The Node event loop is blocked for more than 200 ms
+
+      - alert: DiskAlmostFull
+        expr: |
+          node_filesystem_avail_bytes{mountpoint="/", fstype!~"tmpfs|overlay|squashfs"}
+            / node_filesystem_size_bytes{mountpoint="/", fstype!~"tmpfs|overlay|squashfs"} < 0.10
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: Less than 10% of the disk is free
+
+      - alert: LoginAttack
+        expr: sum(rate(jotia_failed_logins_total[5m])) * 60 > 30
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: More than 30 failed logins per minute (password guessing?)

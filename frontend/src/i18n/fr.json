@@ -1,0 +1,1260 @@
+{
+  "app": {
+    "name": "jotia",
+    "nameArabic": "جوطية",
+    "tagline": "Votre marketplace préférée, avec l’âme d’un souk marocain.",
+    "skipToContent": "Aller au contenu"
+  },
+  "language": {
+    "label": "Langue",
+    "en": "English",
+    "fr": "Français",
+    "ar": "العربية"
+  },
+  "pages": {
+    "home": "Accueil",
+    "search": "Recherche",
+    "listing": "Annonce",
+    "profile": "Profil",
+    "sell": "Vendre un article",
+    "editListing": "Modifier l’annonce",
+    "myListings": "Mes annonces",
+    "favorites": "Favoris",
+    "messages": "Messages",
+    "conversation": "Conversation",
+    "notifications": "Notifications",
+    "friends": "Amis",
+    "login": "Connexion",
+    "signup": "Inscription",
+    "login2fa": "Vérification en deux étapes",
+    "settingsProfile": "Paramètres du profil",
+    "settingsSecurity": "Sécurité",
+    "settingsApiKeys": "Clés API",
+    "modReports": "Signalements",
+    "adminUsers": "Utilisateurs",
+    "adminUser": "Utilisateur",
+    "adminAudit": "Journal d’audit",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d’utilisation",
+    "status": "État du service",
+    "notFound": "Page introuvable",
+    "login42Unavailable": "Connexion 42 indisponible"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "comingSoon": "Cette page est en construction.",
+    "backHome": "Retour à l’accueil"
+  },
+  "errorBoundary": {
+    "title": "Un problème est survenu sur cette page",
+    "text": "Le reste du site fonctionne toujours. Vous pouvez réessayer."
+  },
+  "notFound": {
+    "text": "Cette page n’existe pas ou n’est plus disponible."
+  },
+  "errors": {
+    "VALIDATION_FAILED": "Certains champs ne sont pas valides.",
+    "INVALID_JSON": "La requête n’a pas pu être lue.",
+    "UNAUTHENTICATED": "Veuillez vous connecter pour continuer.",
+    "FORBIDDEN": "Vous n’avez pas le droit de faire cela.",
+    "ORIGIN_NOT_ALLOWED": "Cette requête a été refusée pour votre sécurité. Rechargez la page et réessayez.",
+    "NOT_FOUND": "Introuvable.",
+    "CONFLICT": "Cela a changé entre-temps. Rechargez et réessayez.",
+    "PAYLOAD_TOO_LARGE": "C’est trop volumineux.",
+    "UNSUPPORTED_MEDIA_TYPE": "Ce type de fichier n’est pas accepté.",
+    "RATE_LIMITED": "Trop de tentatives. Patientez un instant.",
+    "SERVICE_UNAVAILABLE": "Le service est occupé. Veuillez réessayer.",
+    "INTERNAL_ERROR": "Une erreur est survenue. Veuillez réessayer.",
+    "NETWORK": "Pas de connexion au serveur. Vérifiez votre connexion internet.",
+    "EMAIL_TAKEN": "Cet e-mail est déjà utilisé.",
+    "USERNAME_TAKEN": "Ce nom d'utilisateur est déjà pris.",
+    "INVALID_CREDENTIALS": "E-mail ou mot de passe incorrect.",
+    "ACCOUNT_BANNED": "Ce compte est banni.",
+    "WRONG_PASSWORD": "Mot de passe incorrect.",
+    "NOT_AN_EMAIL_ACCOUNT": "Disponible uniquement pour les comptes créés avec un e-mail.",
+    "FILE_REQUIRED": "Choisissez un fichier.",
+    "UNEXPECTED_FILE": "Un seul fichier peut être envoyé ici.",
+    "INVALID_UPLOAD": "L'envoi n'a pas pu être lu. Réessayez.",
+    "ALREADY_FRIENDS": "Vous êtes déjà amis.",
+    "REQUEST_ALREADY_SENT": "Votre demande d'ami attend déjà une réponse.",
+    "CANNOT_TARGET_SELF": "Vous ne pouvez pas faire cela sur vous-même.",
+    "LISTING_NOT_EDITABLE": "Cette annonce ne peut plus être modifiée.",
+    "INVALID_LISTING_STATE": "Cette annonce a changé entre-temps. Rechargez la page.",
+    "PHOTO_LIMIT": "Une annonce peut avoir 5 photos au maximum.",
+    "INVALID_BUYER": "Choisissez une personne qui vous a écrit à propos de cet article.",
+    "CANNOT_FAVORITE_OWN": "Vous ne pouvez pas enregistrer votre propre annonce.",
+    "CANNOT_CHAT_OWN_LISTING": "Vous ne pouvez pas vous écrire à propos de votre propre annonce.",
+    "LISTING_NOT_AVAILABLE": "Cette annonce n'est plus disponible : une nouvelle conversation ne peut pas être démarrée.",
+    "CANNOT_SEND": "Vous ne pouvez pas envoyer de messages dans cette conversation.",
+    "API_KEY_LIMIT": "Vous avez déjà 3 clés API actives. Révoquez-en une d'abord.",
+    "INVALID_API_KEY": "La clé API est absente, invalide ou révoquée.",
+    "INVALID_TWO_FACTOR_CODE": "Code incorrect. Vérifiez votre application et réessayez.",
+    "TWO_FACTOR_ALREADY_ENABLED": "L'authentification à deux facteurs est déjà activée.",
+    "TWO_FACTOR_NOT_ENABLED": "L'authentification à deux facteurs n'est pas activée sur ce compte.",
+    "TWO_FACTOR_CANCELLED": "Trop de codes incorrects ou trop de temps écoulé. Reconnectez-vous.",
+    "ALREADY_BANNED": "Cet utilisateur est déjà banni.",
+    "NOT_BANNED": "Cet utilisateur n’est pas banni.",
+    "ROLE_UNCHANGED": "L’utilisateur a déjà ce rôle.",
+    "CANNOT_DELETE_SUPER_ADMIN": "Les comptes super administrateur ne peuvent pas être supprimés depuis l’application.",
+    "TWO_FACTOR_REQUIRED": "Un code de double authentification est nécessaire pour supprimer ce compte.",
+    "WRONG_CONFIRMATION": "Le texte saisi ne correspond pas.",
+    "OAUTH_STATE_INVALID": "La connexion 42 n'a pas pu être vérifiée. Veuillez réessayer.",
+    "OAUTH_DENIED": "Vous avez annulé la connexion 42. Vous pouvez réessayer ou vous connecter avec votre e-mail.",
+    "FORTY_TWO_UNAVAILABLE": "La connexion 42 est indisponible pour le moment. Veuillez réessayer plus tard.",
+    "CANNOT_REPORT_OWN": "Vous ne pouvez pas vous signaler vous-même ni signaler votre annonce.",
+    "ALREADY_REPORTED": "Vous avez déjà signalé ceci. Un modérateur va l’examiner.",
+    "REPORT_ALREADY_HANDLED": "Un autre modérateur a déjà traité ce signalement.",
+    "CANNOT_RATE": "Cette vente ne peut pas être notée : elle n’a pas été conclue avec un acheteur jotia.",
+    "NOT_THE_BUYER": "Seul l’acheteur de cet article peut noter le vendeur.",
+    "ALREADY_RATED": "Vous avez déjà noté cette vente."
+  },
+  "validation": {
+    "REQUIRED": "Obligatoire.",
+    "INVALID_TYPE": "Valeur invalide.",
+    "TOO_SHORT": "Au moins {{limit}} caractères.",
+    "TOO_LONG": "Au plus {{limit}} caractères.",
+    "TOO_LONG_BYTES": "Trop long (maximum {{limit}} octets).",
+    "TOO_SMALL": "Doit être au moins {{limit}}.",
+    "TOO_BIG": "Doit être au plus {{limit}}.",
+    "TOO_FEW": "Au moins {{limit}} éléments.",
+    "TOO_MANY": "Au plus {{limit}} éléments.",
+    "INVALID_EMAIL": "Saisissez une adresse e-mail valide.",
+    "INVALID_FORMAT": "Format invalide.",
+    "UNKNOWN_FIELD": "Champ inconnu.",
+    "INVALID_VALUE": "Valeur invalide.",
+    "USERNAME_CHARACTERS": "Lettres minuscules, chiffres, _ . - uniquement, en commençant par une lettre.",
+    "USERNAME_RESERVED": "Ce nom d’utilisateur est réservé.",
+    "PASSWORD_NEEDS_SPECIAL": "Ajoutez au moins un caractère spécial (ni lettre ni chiffre).",
+    "EMAIL_TAKEN": "Cet e-mail est déjà utilisé.",
+    "USERNAME_TAKEN": "Ce nom d'utilisateur est déjà pris.",
+    "WRONG_PASSWORD": "Mot de passe incorrect.",
+    "AT_LEAST_ONE_FIELD": "Modifiez au moins un champ.",
+    "EXACTLY_ONE_TARGET": "Choisissez une seule chose à signaler.",
+    "PRICE_RANGE": "Le prix minimum ne doit pas dépasser le maximum.",
+    "INVALID_CHARACTER": "Contient un caractère non autorisé.",
+    "INVALID_CODE": "Saisissez les 6 chiffres.",
+    "WRONG_CONFIRMATION": "Le texte saisi ne correspond pas."
+  },
+  "auth": {
+    "fields": {
+      "username": "Nom d'utilisateur",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "newEmail": "Nouvel e-mail"
+    },
+    "rules": {
+      "length": "Au moins {{limit}} caractères",
+      "special": "Au moins un caractère spécial (ni lettre ni chiffre)",
+      "bytes": "Au plus {{limit}} octets",
+      "met": "ok",
+      "notMet": "pas encore"
+    },
+    "signup": {
+      "title": "Créez votre compte",
+      "submit": "S'inscrire",
+      "usernameHint": "3 à 20 caractères : lettres minuscules, chiffres, _ . -, en commençant par une lettre.",
+      "haveAccount": "Vous avez déjà un compte ?",
+      "success": "Bienvenue sur jotia !",
+      "subtitle": "Inscrivez-vous gratuitement et commencez à vendre en une minute."
+    },
+    "login": {
+      "title": "Se connecter",
+      "submit": "Se connecter",
+      "noAccount": "Pas encore de compte ?",
+      "success": "Bon retour, {{username}}.",
+      "banReason": "Motif : {{reason}}",
+      "subtitle": "Content de vous revoir."
+    },
+    "sessions": {
+      "title": "Où vous êtes connecté",
+      "intro": "Chaque navigateur ou appareil depuis lequel vous vous êtes connecté. Déconnectez ceux que vous ne reconnaissez pas.",
+      "current": "Ce navigateur",
+      "lastActive": "Dernière activité : {{date}}",
+      "unknownBrowser": "Navigateur inconnu",
+      "logout": "Se déconnecter",
+      "logoutOthers": "Déconnecter tous les autres navigateurs",
+      "ended": "Navigateur déconnecté.",
+      "endedOthers": "Tous les autres navigateurs ont été déconnectés."
+    },
+    "password": {
+      "title": "Changer le mot de passe",
+      "intro": "Le changer vous déconnecte partout ailleurs.",
+      "submit": "Changer le mot de passe",
+      "success": "Mot de passe changé. Les autres navigateurs ont été déconnectés."
+    },
+    "email": {
+      "title": "Changer l'e-mail",
+      "current": "E-mail actuel : {{email}}",
+      "submit": "Changer l'e-mail",
+      "success": "E-mail modifié."
+    },
+    "fortyTwoNotice": "Vous vous connectez avec votre compte 42 : il n'y a ni mot de passe ni e-mail à gérer ici."
+  },
+  "conditions": {
+    "NEW": "Neuf",
+    "LIKE_NEW": "Comme neuf",
+    "GOOD": "Bon état",
+    "FAIR": "État correct",
+    "FOR_PARTS": "Pour pièces"
+  },
+  "statuses": {
+    "AVAILABLE": "Disponible",
+    "RESERVED": "Réservé",
+    "SOLD": "Vendu",
+    "REMOVED": "Retiré"
+  },
+  "ui": {
+    "negotiable": "Négociable",
+    "optional": "facultatif",
+    "loading": "Chargement",
+    "avatarOf": "Avatar de {{name}}",
+    "defaultAvatar": "Avatar par défaut",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}}"
+    }
+  },
+  "layout": {
+    "searchLabel": "Rechercher sur jotia",
+    "searchPlaceholder": "Que cherchez-vous aujourd’hui ?",
+    "searchButton": "Rechercher",
+    "sell": "Vendre",
+    "messages": "Messages",
+    "favorites": "Favoris",
+    "notifications": "Notifications",
+    "home": "Accueil",
+    "accountMenu": "Menu du compte",
+    "account": "Compte",
+    "myProfile": "Mon profil",
+    "myListings": "Mes annonces",
+    "settings": "Paramètres",
+    "security": "Sécurité",
+    "reports": "Modération : signalements",
+    "adminUsers": "Administration : utilisateurs",
+    "login": "Se connecter",
+    "signup": "S'inscrire",
+    "logout": "Se déconnecter",
+    "loggedOut": "Vous êtes déconnecté.",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation rapide",
+    "footerNav": "Mentions légales",
+    "rights": "© {{year}} jotia · Un projet étudiant (42)",
+    "apiKeys": "Clés API",
+    "users": "Utilisateurs",
+    "sellItem": "Vendre un article"
+  },
+  "home": {
+    "heroTitle": "Des trésors qui attendent une seconde vie.",
+    "heroText": "Votre marketplace préférée, avec l’âme d’un souk marocain. Achetez malin, négociez en direct et vendez ce que vous n’utilisez plus, partout au Maroc.",
+    "categoriesTitle": "Parcourir par catégorie",
+    "emptyTitle": "Aucune annonce pour l'instant",
+    "emptyText": "Les nouvelles annonces apparaîtront ici. Soyez le premier à vendre quelque chose !",
+    "emptyAction": "Vendre un article",
+    "eyebrow": "Le souk moderne du Maroc",
+    "feedTitle": "Nouvelles trouvailles",
+    "allCategories": "Toutes les catégories",
+    "allMorocco": "Tout le Maroc",
+    "moreFilters": "Plus de filtres",
+    "loadMore": "Voir plus",
+    "feedEnd": "Vous avez vu toutes les annonces.",
+    "emptyFilteredText": "Rien ici pour l'instant. Essayez une autre catégorie ou une autre ville.",
+    "explore": "Explorer les trouvailles",
+    "photoCredit": "Photo du zellige :",
+    "photoPlace": "fontaine du Jardin d’Essais, Rabat",
+    "feedTitleIn": "Nouvelles trouvailles à {{city}}",
+    "categoryIn": "{{category}} à {{city}}",
+    "allConditions": "Tous les états",
+    "conditionFilter": "État",
+    "promiseTitle": "Pourquoi jotia",
+    "promise1Title": "Achetez malin, près de chez vous",
+    "promise1Text": "Rencontrez le vendeur dans votre ville et vérifiez l’article avant de payer.",
+    "promise2Title": "Négociez comme au souk",
+    "promise2Text": "Discutez du prix directement avec le vendeur dans la messagerie, sans donner votre numéro.",
+    "promise3Title": "Donnez une seconde vie aux objets",
+    "promise3Text": "Transformez ce que vous n’utilisez plus en argent : publier une annonce prend une minute."
+  },
+  "categories": {
+    "phones": "Téléphones & tablettes",
+    "computers": "Informatique & accessoires",
+    "electronics": "TV, son & photo",
+    "gaming": "Jeux vidéo & consoles",
+    "appliances": "Électroménager",
+    "furniture": "Meubles & décoration",
+    "clothing": "Vêtements & chaussures",
+    "kids": "Bébé & enfants",
+    "sports": "Sports & loisirs",
+    "books": "Livres, musique & films",
+    "vehicles": "Véhicules & vélos",
+    "tools": "Bricolage & jardin",
+    "collectibles": "Antiquités & objets de collection",
+    "other": "Autres"
+  },
+  "cities": {
+    "agadir": "Agadir",
+    "al_hoceima": "Al Hoceïma",
+    "benguerir": "Benguerir",
+    "beni_mellal": "Béni Mellal",
+    "berkane": "Berkane",
+    "berrechid": "Berrechid",
+    "casablanca": "Casablanca",
+    "chefchaouen": "Chefchaouen",
+    "dakhla": "Dakhla",
+    "el_jadida": "El Jadida",
+    "errachidia": "Errachidia",
+    "essaouira": "Essaouira",
+    "fes": "Fès",
+    "guelmim": "Guelmim",
+    "ifrane": "Ifrane",
+    "inezgane": "Inezgane",
+    "kenitra": "Kénitra",
+    "khemisset": "Khémisset",
+    "khouribga": "Khouribga",
+    "ksar_el_kebir": "Ksar El Kébir",
+    "laayoune": "Laâyoune",
+    "larache": "Larache",
+    "marrakech": "Marrakech",
+    "meknes": "Meknès",
+    "mohammedia": "Mohammedia",
+    "nador": "Nador",
+    "ouarzazate": "Ouarzazate",
+    "oujda": "Oujda",
+    "rabat": "Rabat",
+    "safi": "Safi",
+    "sale": "Salé",
+    "settat": "Settat",
+    "sidi_kacem": "Sidi Kacem",
+    "sidi_slimane": "Sidi Slimane",
+    "tanger": "Tanger",
+    "taroudant": "Taroudant",
+    "taza": "Taza",
+    "temara": "Témara",
+    "tetouan": "Tétouan",
+    "tiznit": "Tiznit",
+    "other": "Autre"
+  },
+  "legal": {
+    "updatedOn": "Dernière mise à jour : {{date}}",
+    "backHome": "Retour à l'accueil",
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Cette page explique simplement ce que jotia conserve sur vous, pourquoi, pendant combien de temps et comment le supprimer. Nous ne gardons que ce dont le service a besoin pour fonctionner.",
+      "sections": [
+        {
+          "title": "Qui sommes-nous",
+          "body": [
+            "jotia est une place de marché d'objets d'occasion pour le Maroc, réalisée par une équipe d'étudiants dans le cadre d'un projet scolaire (42, ft_transcendence). L'équipe est responsable des données décrites ici.",
+            "jotia ne vend pas vos données, n'affiche aucune publicité et n'utilise ni traceurs ni service d'analyse d'audience."
+          ],
+          "items": []
+        },
+        {
+          "title": "Votre compte",
+          "body": ["Quand vous créez un compte, nous conservons :"],
+          "items": [
+            "votre nom d'utilisateur (public), votre biographie (publique, facultative), votre avatar (public, facultatif), la langue choisie et votre rôle (utilisateur, modérateur, administrateur) ;",
+            "pour un compte e-mail : votre adresse e-mail (visible uniquement par vous) et une empreinte bcrypt de votre mot de passe. Nous ne stockons jamais le mot de passe lui-même et nous ne pouvons pas le lire ;",
+            "pour un compte 42 : votre identifiant 42, utilisé uniquement pour vous reconnaître la prochaine fois. Nous ne conservons pas votre e-mail et nous ne téléchargeons pas votre photo 42 ;",
+            "la date d'inscription et, le cas échéant, la date d'un bannissement et son motif."
+          ]
+        },
+        {
+          "title": "Sessions et cookies",
+          "body": [
+            "Nous n'utilisons que des cookies essentiels, donc il n'y a pas de bandeau de consentement : le cookie de session qui vous garde connecté (httpOnly, sécurisé, same-site) et votre choix de langue, conservé dans votre navigateur.",
+            "Pour chaque session, nous conservons une empreinte de son jeton (jamais le jeton lui-même), une courte description de votre navigateur, l'heure de votre dernière activité et la date de création. Une session dure 7 jours après votre dernière activité et 30 jours au maximum. Vous voyez vos sessions dans Paramètres → Sécurité et vous pouvez en fermer n'importe laquelle."
+          ],
+          "items": []
+        },
+        {
+          "title": "Authentification à deux facteurs",
+          "body": ["Si vous activez l'authentification à deux facteurs, nous conservons :"],
+          "items": [
+            "votre secret d'application d'authentification, chiffré ;",
+            "vos 10 codes de secours, uniquement sous forme d'empreintes (nous ne pouvons plus les afficher) ;",
+            "la dernière étape de code acceptée, pour empêcher qu'un code serve deux fois."
+          ]
+        },
+        {
+          "title": "Annonces et photos",
+          "body": [
+            "Vos annonces (titre, description, prix, état, catégorie, ville, statut) et leurs photos sont publiques. Les photos sont ré-encodées à l'envoi, ce qui supprime les données cachées comme la position (GPS) et le modèle d'appareil. Quand une annonce est retirée, ses fichiers photo sont supprimés."
+          ],
+          "items": []
+        },
+        {
+          "title": "Messages",
+          "body": [
+            "Les messages et les fichiers joints (images ou PDF) ne sont visibles que par les deux personnes de la conversation. Personne chez jotia ne lit les discussions privées, modérateurs et administrateurs compris. Vous pouvez supprimer une conversation de votre boîte et supprimer un fichier que vous avez envoyé."
+          ],
+          "items": []
+        },
+        {
+          "title": "Amis, favoris, notes et signalements",
+          "body": ["Pour faire fonctionner le service, nous conservons aussi :"],
+          "items": [
+            "vos demandes d'amis et amitiés, et les personnes que vous avez bloquées (visibles uniquement par vous) ;",
+            "vos annonces favorites (visibles uniquement par vous) ;",
+            "les notes que vous donnez aux vendeurs, avec un commentaire facultatif (public sur le profil du vendeur) ;",
+            "les signalements que vous envoyez sur une annonce ou un utilisateur. Les modérateurs peuvent les lire pour décider."
+          ]
+        },
+        {
+          "title": "Notifications, journaux et clés API",
+          "body": ["En coulisses, nous conservons :"],
+          "items": [
+            "vos notifications (la cloche). Elles contiennent un type et quelques détails non personnels, et sont supprimées automatiquement après 90 jours ;",
+            "si vous créez des clés API : uniquement une empreinte de chaque clé et son nom (la clé n'est montrée qu'une fois, ensuite nous ne pouvons plus la retrouver) ;",
+            "un journal d'audit des actions du personnel (bannissements, changements de rôle, annonces retirées, etc.), conservé pour que le personnel rende des comptes ;",
+            "des journaux techniques du serveur pour trouver les bugs. Ils ne contiennent jamais de mots de passe, jetons, cookies ni clés API."
+          ]
+        },
+        {
+          "title": "Sauvegardes",
+          "body": [
+            "Si les sauvegardes sont activées sur le serveur, une copie nocturne de la base de données et des fichiers envoyés est faite et les 7 dernières copies sont conservées. Les données que vous supprimez disparaissent donc des sauvegardes en 7 jours."
+          ],
+          "items": []
+        },
+        {
+          "title": "Supprimer votre compte",
+          "body": [
+            "Vous pouvez supprimer votre compte dans les Paramètres (une confirmation est demandée). Supprimer signifie anonymiser :"
+          ],
+          "items": [
+            "effacé : votre nom, adresse e-mail, avatar, mot de passe, lien 42, données de double authentification, fichiers envoyés dans les discussions, amis, favoris et clés API ; toutes vos sessions sont fermées et vos annonces actives sont retirées ;",
+            "conservé : la ligne du compte, affichée comme « Utilisateur supprimé », afin que les conversations, notes et notifications des autres personnes restent cohérentes. Rien qui vous identifie n'y reste."
+          ]
+        },
+        {
+          "title": "Vos droits",
+          "body": [
+            "jotia respecte la loi marocaine 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel (contrôlée par la CNDP). Vous avez le droit d'accéder à vos données, de les rectifier et de vous opposer à leur traitement. L'essentiel est disponible directement dans votre profil et vos paramètres.",
+            "Pour tout le reste, ou si vous pensez que vos données ne sont pas bien traitées, contactez l'équipe jotia en écrivant à un administrateur via le site ou via le contact indiqué dans le README du projet. Vous pouvez aussi saisir la CNDP."
+          ],
+          "items": []
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "intro": "En utilisant jotia, vous acceptez ces conditions. Elles sont courtes volontairement : soyez honnête, soyez respectueux et ne vendez que ce qui est autorisé.",
+      "sections": [
+        {
+          "title": "Qui peut utiliser jotia",
+          "body": [
+            "Tout le monde peut parcourir et rechercher sans compte. Pour vendre, discuter ou enregistrer des favoris, il faut un compte. Vous devez donner des informations exactes, garder votre connexion privée et n'utiliser qu'un seul compte pour vous-même. Vous êtes responsable de ce qui se passe sous votre compte."
+          ],
+          "items": []
+        },
+        {
+          "title": "Règles de conduite",
+          "body": ["En utilisant jotia, vous acceptez de :"],
+          "items": [
+            "décrire vos articles honnêtement, avec un prix juste et des photos qui sont les vôtres ou dont vous avez le droit de vous servir ;",
+            "rester respectueux dans les discussions : ni insultes, ni harcèlement, ni menaces, ni propos haineux, ni spam ;",
+            "ne pas tricher, usurper l'identité de quelqu'un, ni attaquer ou perturber le service ;",
+            "signaler tout ce qui enfreint ces règles avec le bouton de signalement des annonces et des profils."
+          ]
+        },
+        {
+          "title": "Articles interdits",
+          "body": [
+            "Les articles suivants ne peuvent jamais être proposés. Une annonce qui enfreint cette règle est retirée :"
+          ],
+          "items": [
+            "armes ;",
+            "drogues et médicaments ;",
+            "alcool et tabac ;",
+            "produits contrefaits ;",
+            "objets volés ;",
+            "animaux vivants ;",
+            "contenu pour adultes ;",
+            "documents officiels (cartes d'identité, diplômes, passeports) ;",
+            "produits dangereux."
+          ]
+        },
+        {
+          "title": "Signalements et modération",
+          "body": [
+            "Tout utilisateur peut signaler une annonce ou un utilisateur (arnaque, article interdit, contenu choquant, autre). Les modérateurs lisent le signalement, puis le rejettent ou agissent : ils peuvent retirer une annonce avec un motif écrit ou bannir un utilisateur. Chaque action du personnel est enregistrée dans un journal d'audit. Les modérateurs ne lisent jamais les discussions privées."
+          ],
+          "items": []
+        },
+        {
+          "title": "Les ventes se font entre utilisateurs",
+          "body": [
+            "jotia met seulement en relation acheteurs et vendeurs. La vente est un accord entre eux : jotia n'y est pas partie, ne gère ni paiement ni livraison et ne vérifie pas les articles. Rencontrez-vous dans un lieu public sûr, vérifiez l'article avant de payer et n'envoyez jamais d'argent à l'avance à un inconnu."
+          ],
+          "items": []
+        },
+        {
+          "title": "Bannissements",
+          "body": [
+            "Un utilisateur qui enfreint ces conditions peut être banni par un modérateur ou un administrateur. Un bannissement bloque le compte immédiatement et le motif est montré à l'utilisateur quand il essaie de se connecter."
+          ],
+          "items": []
+        },
+        {
+          "title": "Aucune garantie",
+          "body": [
+            "jotia est un projet étudiant fourni tel quel, sans aucune garantie. Nous faisons de notre mieux pour qu'il reste disponible et que vos données soient en sécurité, mais nous ne pouvons pas garantir qu'il fonctionnera toujours, et nous ne sommes pas responsables des pertes liées à son utilisation ou à une transaction entre utilisateurs."
+          ],
+          "items": []
+        },
+        {
+          "title": "Modification des conditions",
+          "body": [
+            "Nous pouvons mettre à jour ces conditions et la politique de confidentialité. La date en haut de chaque page indique la dernière mise à jour. Continuer à utiliser jotia après une modification signifie que vous l'acceptez. Vos données personnelles sont décrites dans la politique de confidentialité."
+          ],
+          "items": []
+        }
+      ]
+    }
+  },
+  "profile": {
+    "viewPublic": "Voir mon profil public",
+    "edit": "Modifier le profil",
+    "memberSince": "Membre depuis le {{date}}",
+    "noRatings": "Pas encore d'avis",
+    "noBio": "Ce membre n'a pas encore écrit de présentation.",
+    "listings": "Annonces",
+    "noListings": "Pas encore d'annonces",
+    "noListingsText": "Les articles que ce membre vend apparaîtront ici.",
+    "avatar": {
+      "title": "Photo de profil",
+      "change": "Changer la photo",
+      "remove": "Supprimer la photo",
+      "hint": "JPEG, PNG ou WebP, 5 Mo maximum.",
+      "uploading": "Envoi de la photo",
+      "saved": "Photo mise à jour.",
+      "removed": "Photo supprimée.",
+      "badType": "Choisissez une image JPEG, PNG ou WebP.",
+      "tooLarge": "Cette image dépasse 5 Mo."
+    },
+    "form": {
+      "title": "À propos de vous",
+      "username": "Nom d'utilisateur",
+      "usernameHint": "Votre ancienne adresse de profil ne fonctionnera plus si vous le changez.",
+      "bio": "Présentation",
+      "bioCount": "{{count}} / {{max}}",
+      "save": "Enregistrer",
+      "saved": "Profil enregistré."
+    }
+  },
+  "chat": {
+    "inboxLabel": "Vos conversations",
+    "empty": {
+      "title": "Aucun message pour l'instant",
+      "text": "Quand vous contactez un vendeur, ou que quelqu'un vous écrit, la conversation apparaît ici.",
+      "action": "Parcourir les annonces"
+    },
+    "selectConversation": "Choisissez une conversation pour la lire.",
+    "deletedUser": "Utilisateur supprimé",
+    "you": "Vous : {{text}}",
+    "fileMessage": "Fichier",
+    "unreadBadge": "{{count}} non lu(s)",
+    "unreadNav": "Messages, {{count}} non lu(s)",
+    "starting": "Ouverture de la conversation…",
+    "startFailedTitle": "Cette conversation n'a pas pu être ouverte",
+    "backToInbox": "Retour aux messages",
+    "viewListing": "Voir l'annonce",
+    "conversationWith": "Conversation avec {{name}}",
+    "deleteConversation": "Supprimer la conversation",
+    "deleteTitle": "Supprimer cette conversation ?",
+    "deleteText": "Elle disparaît de vos messages uniquement. L'autre personne la garde, et elle revient si elle vous écrit à nouveau.",
+    "deleteConfirm": "Supprimer",
+    "cancel": "Annuler",
+    "deleted": "Conversation supprimée.",
+    "readOnly": {
+      "LISTING_REMOVED": "Cette annonce a été retirée : vous pouvez lire la conversation mais plus y écrire.",
+      "OTHER_USER_DELETED": "Ce compte a été supprimé : vous pouvez lire la conversation mais plus y écrire.",
+      "OTHER_USER_BANNED": "Ce compte est suspendu : vous pouvez lire la conversation mais plus y écrire.",
+      "BLOCKED": "Vous ne pouvez plus échanger de messages avec cette personne.",
+      "UNKNOWN": "Vous ne pouvez plus écrire dans cette conversation."
+    },
+    "messageList": "Messages",
+    "emptyThread": "Aucun message pour l'instant. Dites bonjour !",
+    "loadOlder": "Charger les messages plus anciens",
+    "loadingOlder": "Chargement…",
+    "composer": {
+      "label": "Écrire un message",
+      "placeholder": "Écrire un message…",
+      "send": "Envoyer",
+      "counter": "{{count}} / {{max}}",
+      "attach": "Joindre un fichier",
+      "attachHint": "JPEG, PNG, WebP ou PDF, 5 Mo maximum",
+      "disabled": "Vous ne pouvez pas écrire dans cette conversation."
+    },
+    "upload": {
+      "fileTooBig": "Ce fichier dépasse 5 Mo.",
+      "fileType": "Seuls les fichiers JPEG, PNG, WebP et PDF peuvent être envoyés.",
+      "progress": "Envoi de {{name}} : {{percent}} %",
+      "cancel": "Annuler l'envoi"
+    },
+    "attachment": {
+      "openImage": "Ouvrir l'image {{name}}",
+      "openPdf": "Ouvrir le PDF {{name}}",
+      "pdf": "PDF",
+      "deletedFile": "Fichier supprimé",
+      "delete": "Supprimer ce fichier",
+      "deleteTitle": "Supprimer ce fichier ?",
+      "deleteText": "Le fichier est supprimé pour vous deux. Cette action est définitive.",
+      "deleteConfirm": "Supprimer le fichier",
+      "toastDeleted": "Fichier supprimé."
+    }
+  },
+  "friends": {
+    "online": "en ligne",
+    "offline": "hors ligne",
+    "since": "Amis depuis le {{date}}",
+    "tabs": {
+      "label": "Sections des amis",
+      "friends": "Amis",
+      "requests": "Demandes",
+      "requestsCount": "Demandes ({{count}})",
+      "blocked": "Bloqués"
+    },
+    "incoming": "Demandes reçues",
+    "outgoing": "Demandes envoyées",
+    "add": "Ajouter en ami",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "cancelRequest": "Annuler la demande",
+    "remove": "Retirer des amis",
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "keep": "Annuler",
+    "removeTitle": "Retirer cet ami ?",
+    "removeText": "{{name}} ne fera plus partie de vos amis et en sera informé.",
+    "blockTitle": "Bloquer ce membre ?",
+    "blockText": "{{name}} sera retiré de vos amis et ne pourra plus vous envoyer de demande. Il n'en est pas informé.",
+    "sectionTitle": "Amis",
+    "sectionEmpty": "Pas encore d'amis.",
+    "empty": {
+      "friendsTitle": "Pas encore d'amis",
+      "friendsText": "Ouvrez le profil d'un membre et appuyez sur « Ajouter en ami ».",
+      "requestsTitle": "Aucune demande d'ami",
+      "requestsText": "Les demandes envoyées et reçues apparaissent ici.",
+      "blockedTitle": "Personne n'est bloqué",
+      "blockedText": "Les membres que vous bloquez apparaissent ici. Vous pouvez les débloquer à tout moment."
+    },
+    "toast": {
+      "requestSent": "Demande d'ami envoyée.",
+      "nowFriends": "Vous êtes maintenant amis.",
+      "accepted": "Demande d'ami acceptée.",
+      "declined": "Demande d'ami refusée.",
+      "cancelled": "Demande d'ami annulée.",
+      "removed": "Ami retiré.",
+      "blocked": "Membre bloqué.",
+      "unblocked": "Membre débloqué."
+    }
+  },
+  "listings": {
+    "cancel": "Annuler",
+    "form": {
+      "title": "Titre",
+      "description": "Description",
+      "count": "{{count}} / {{max}}",
+      "price": "Prix",
+      "priceHint": "En dirhams marocains (MAD), nombre entier.",
+      "negotiable": "Prix négociable",
+      "condition": "État",
+      "category": "Catégorie",
+      "city": "Ville",
+      "choose": "Choisir…"
+    },
+    "sell": {
+      "lead": "Décrivez ce que vous vendez. Vous pourrez ajouter des photos juste après.",
+      "submit": "Continuer",
+      "created": "Annonce publiée.",
+      "photosLead": "Votre annonce est en ligne. Ajoutez des photos pour vendre plus vite (facultatif).",
+      "finish": "Voir mon annonce"
+    },
+    "edit": {
+      "submit": "Enregistrer les modifications",
+      "saved": "Annonce enregistrée."
+    },
+    "photos": {
+      "title": "Photos",
+      "hint": "Jusqu'à {{max}} photos (JPEG, PNG ou WebP, 5 Mo chacune). La première est la couverture.",
+      "count": "{{count}} / {{max}}",
+      "add": "Ajouter des photos",
+      "full": "Limite de photos atteinte",
+      "cover": "Couverture",
+      "alt": "Photo {{n}}",
+      "remove": "Supprimer la photo {{n}}",
+      "removeShort": "Supprimer",
+      "removed": "Photo supprimée.",
+      "dismiss": "Fermer",
+      "uploading": "Envoi de {{name}}",
+      "badType": "{{name}} : choisissez une image JPEG, PNG ou WebP.",
+      "tooLarge": "{{name}} dépasse 5 Mo.",
+      "added": "Photo ajoutée."
+    },
+    "detail": {
+      "description": "Description",
+      "seller": "Vendeur",
+      "contact": "Contacter le vendeur",
+      "favoriteAdd": "Enregistrer",
+      "favoriteRemove": "Enregistrée",
+      "favoriteAdded": "Ajoutée à vos favoris.",
+      "favoriteRemoved": "Retirée de vos favoris.",
+      "noPhoto": "Aucune photo pour cette annonce",
+      "photoOf": "{{title}}, photo {{n}} sur {{total}}",
+      "thumbnails": "Photos",
+      "showPhoto": "Afficher la photo {{n}} sur {{total}}",
+      "ownerOnly": {
+        "SOLD": "Cette annonce est vendue. Vous seul pouvez encore la voir.",
+        "REMOVED": "Cette annonce est supprimée. Vous seul pouvez encore la voir."
+      }
+    },
+    "owner": {
+      "title": "Gérer votre annonce",
+      "edit": "Modifier",
+      "reserve": "Marquer comme réservée",
+      "makeAvailable": "Remettre à disposition",
+      "markSold": "Marquer comme vendue",
+      "remove": "Supprimer",
+      "reservedDone": "Annonce réservée.",
+      "availableDone": "Annonce de nouveau disponible.",
+      "soldDone": "Annonce marquée comme vendue.",
+      "removedDone": "Annonce supprimée."
+    },
+    "sold": {
+      "title": "Marquer comme vendue",
+      "text": "Cette action est définitive. Qui l'a achetée ?",
+      "buyer": "Acheteur",
+      "noCandidates": "Personne ne vous a encore écrit à propos de cet article.",
+      "outside": "Vendue en dehors de jotia",
+      "confirm": "Confirmer la vente"
+    },
+    "remove": {
+      "title": "Supprimer cette annonce ?",
+      "text": "L'annonce disparaît pour tout le monde, ses photos sont effacées et les personnes qui l'ont enregistrée sont prévenues. Cette action est définitive.",
+      "confirm": "Supprimer"
+    },
+    "mine": {
+      "tabs": "Statut des annonces",
+      "new": "Vendre un article",
+      "empty": {
+        "AVAILABLE": "Aucune annonce disponible",
+        "RESERVED": "Aucune annonce réservée",
+        "SOLD": "Aucune annonce vendue",
+        "REMOVED": "Aucune annonce supprimée"
+      }
+    },
+    "favorites": {
+      "emptyTitle": "Aucun favori pour l'instant",
+      "emptyText": "Enregistrez les annonces qui vous plaisent et retrouvez-les ici.",
+      "browse": "Parcourir les annonces"
+    }
+  },
+  "search": {
+    "searchLabel": "Rechercher des annonces",
+    "searchPlaceholder": "Que cherchez-vous ?",
+    "filters": "Filtres",
+    "filtersCount": "Filtres ({{count}})",
+    "filtersTitle": "Filtrer les annonces",
+    "showResults": "Voir les résultats",
+    "clear": "Effacer les filtres",
+    "category": "Catégorie",
+    "city": "Ville",
+    "condition": "État",
+    "minPrice": "Prix minimum (MAD)",
+    "maxPrice": "Prix maximum (MAD)",
+    "sort": "Trier par",
+    "all": "Tous",
+    "sorts": {
+      "newest": "Plus récentes",
+      "price_asc": "Prix croissant",
+      "price_desc": "Prix décroissant"
+    },
+    "results_zero": "{{count}} résultats",
+    "results_one": "{{count}} résultat",
+    "results_two": "{{count}} résultats",
+    "results_few": "{{count}} résultats",
+    "results_many": "{{count}} de résultats",
+    "results_other": "{{count}} résultats",
+    "noResults": "Aucun résultat",
+    "emptyTitle": "Aucune annonce trouvée",
+    "emptyText": "Essayez d’autres mots ou retirez des filtres.",
+    "resultsLabel": "Résultats de recherche",
+    "updating": "Mise à jour des résultats…"
+  },
+  "apiKeys": {
+    "intro": "Les clés API permettent à vos propres scripts de lire et de gérer vos annonces. Gardez-les secrètes, comme un mot de passe. Vous pouvez avoir 3 clés actives.",
+    "docsLink": "Documentation de l'API (s'ouvre dans un nouvel onglet)",
+    "howTo": "Utiliser une clé",
+    "howToText": "Envoyez la clé dans l'en-tête X-API-Key. Limite : 60 requêtes par minute et par clé.",
+    "listTitle": "Vos clés",
+    "empty": "Vous n'avez pas encore de clé API.",
+    "prefix": "Commence par",
+    "created": "Créée le {{date}}",
+    "lastUsed": "Dernière utilisation : {{date}}",
+    "neverUsed": "Jamais utilisée",
+    "revoked": "Révoquée",
+    "active": "Active",
+    "revoke": "Révoquer",
+    "revokeTitle": "Révoquer cette clé ?",
+    "revokeText": "La clé « {{name}} » cessera de fonctionner immédiatement. Cette action est définitive.",
+    "revokeConfirm": "Révoquer la clé",
+    "cancel": "Annuler",
+    "revokedToast": "Clé révoquée.",
+    "createTitle": "Créer une clé",
+    "name": "Nom de la clé",
+    "nameHint": "Par exemple : « mon script de prix ».",
+    "create": "Créer la clé",
+    "limitReached": "Vous avez 3 clés actives, le maximum. Révoquez-en une pour en créer une autre.",
+    "shownTitle": "Votre nouvelle clé API",
+    "shownWarning": "Copiez cette clé maintenant. Pour votre sécurité, elle ne sera plus affichée.",
+    "copy": "Copier",
+    "copied": "Copié.",
+    "copyFailed": "Copie automatique impossible : la clé est sélectionnée, faites Ctrl+C.",
+    "done": "Je l'ai copiée, fermer",
+    "createdToast": "Clé créée.",
+    "keyLabel": "Votre clé"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "panelTitle": "Notifications",
+    "bellLabel_zero": "Notifications",
+    "bellLabel_one": "1 notification non lue",
+    "bellLabel_two": "{{count}} notifications non lues",
+    "bellLabel_few": "{{count}} notifications non lues",
+    "bellLabel_many": "{{count}} notifications non lues",
+    "bellLabel_other": "{{count}} notifications non lues",
+    "bellLabelMax": "Plus de 99 notifications non lues",
+    "seeAll": "Voir toutes les notifications",
+    "empty": {
+      "title": "Aucune notification",
+      "text": "Quand il se passe quelque chose sur vos annonces, vos discussions ou vos amis, cela apparaît ici."
+    },
+    "loadFailed": "Impossible de charger vos notifications.",
+    "markRead": "Marquer comme lue",
+    "markAllRead": "Tout marquer comme lu",
+    "delete": "Supprimer",
+    "unread": "Non lue",
+    "deletedUser": "Utilisateur supprimé",
+    "someone": "Quelqu’un",
+    "unknownBrowser": "un nouveau navigateur",
+    "reason": "Motif : {{reason}}",
+    "toast": {
+      "allRead": "Toutes les notifications sont marquées comme lues.",
+      "deleted": "Notification supprimée."
+    },
+    "roles": {
+      "USER": "utilisateur",
+      "MODERATOR": "modérateur",
+      "ADMIN": "administrateur",
+      "SUPER_ADMIN": "super administrateur"
+    },
+    "fields": {
+      "username": "nom d’utilisateur",
+      "bio": "bio",
+      "avatar": "photo"
+    },
+    "LISTING_CREATED": "{{actor}} a publié « {{title}} ».",
+    "LISTING_PRICE_CHANGED": "{{actor}} a changé le prix de « {{title}} » : {{oldPrice}} → {{newPrice}}.",
+    "LISTING_RESERVED": "{{actor}} a réservé « {{title}} ».",
+    "LISTING_AVAILABLE_AGAIN": "« {{title}} » est de nouveau disponible.",
+    "LISTING_SOLD": "« {{title}} » a été vendu.",
+    "LISTING_REMOVED": "« {{title}} » a été retiré par son vendeur.",
+    "LISTING_SOLD_TO_YOU": "{{actor}} vous a vendu « {{title}} ». Vous pouvez noter le vendeur.",
+    "LISTING_REMOVED_BY_MODERATOR": "« {{title}} » a été retiré par un modérateur.",
+    "NEW_MESSAGES_zero": "{{count}} nouveaux messages de {{actor}} à propos de « {{title}} ».",
+    "NEW_MESSAGES_one": "{{count}} nouveau message de {{actor}} à propos de « {{title}} ».",
+    "NEW_MESSAGES_two": "{{count}} nouveaux messages de {{actor}} à propos de « {{title}} ».",
+    "NEW_MESSAGES_few": "{{count}} nouveaux messages de {{actor}} à propos de « {{title}} ».",
+    "NEW_MESSAGES_many": "{{count}} nouveaux messages de {{actor}} à propos de « {{title}} ».",
+    "NEW_MESSAGES_other": "{{count}} nouveaux messages de {{actor}} à propos de « {{title}} ».",
+    "CHAT_FILE_DELETED": "{{actor}} a supprimé un fichier dans votre discussion sur « {{title}} ».",
+    "FRIEND_REQUEST_RECEIVED": "{{actor}} vous a envoyé une demande d’ami.",
+    "FRIEND_REQUEST_ACCEPTED": "{{actor}} a accepté votre demande d’ami.",
+    "FRIEND_REMOVED": "{{actor}} vous a retiré de ses amis.",
+    "RATING_RECEIVED": "{{actor}} vous a noté {{stars}} sur 5 pour « {{title}} ».",
+    "REPORT_CREATED": "Un nouveau signalement attend un modérateur.",
+    "REPORT_HANDLED": "Un modérateur a traité votre signalement. Merci.",
+    "ROLE_CHANGED": "Votre rôle est maintenant : {{role}}.",
+    "PROFILE_EDITED_BY_STAFF": "Un membre de l’équipe a modifié votre profil ({{fields}}).",
+    "TWO_FACTOR_ENABLED": "L’authentification à deux facteurs a été activée sur votre compte.",
+    "TWO_FACTOR_DISABLED": "L’authentification à deux facteurs a été désactivée sur votre compte.",
+    "TWO_FACTOR_RESET_BY_ADMIN": "Un administrateur a réinitialisé votre authentification à deux facteurs.",
+    "API_KEY_CREATED": "La clé d’API « {{name}} » a été créée.",
+    "API_KEY_REVOKED": "La clé d’API « {{name}} » a été révoquée.",
+    "NEW_LOGIN": "Nouvelle connexion à votre compte depuis {{browser}}. Ce n’est pas vous ? Changez votre mot de passe."
+  },
+  "twoFactor": {
+    "title": "Authentification à deux facteurs",
+    "intro": "Protégez votre compte avec un code à 6 chiffres d'une application d'authentification (Google Authenticator, Aegis, 1Password…). Vous le saisirez après votre mot de passe à chaque connexion.",
+    "useAppCode": "Utiliser plutôt le code de mon application",
+    "useBackupCode": "Utiliser plutôt un code de secours",
+    "codeLabel": "Code à 6 chiffres",
+    "codeHint": "Ouvrez votre application d'authentification et saisissez le code actuel.",
+    "backupCodeLabel": "Code de secours",
+    "backupCodeHint": "Un des codes de 8 caractères que vous avez conservés. Chacun ne sert qu'une fois.",
+    "cancel": "Annuler",
+    "login": {
+      "title": "Vérification en deux étapes",
+      "intro": "Saisissez le code affiché par votre application d'authentification pour terminer la connexion.",
+      "submit": "Vérifier"
+    },
+    "enable": {
+      "button": "Activer l'authentification à deux facteurs",
+      "title": "Configurez votre application d'authentification",
+      "scan": "Scannez ce QR code avec votre application d'authentification.",
+      "qrAlt": "QR code pour ajouter jotia à votre application d'authentification",
+      "orKey": "Impossible de scanner ? Saisissez cette clé dans l'application :",
+      "copyKey": "Copier la clé",
+      "keyCopied": "Clé copiée.",
+      "submit": "Confirmer et activer"
+    },
+    "status": {
+      "on": "Activée",
+      "off": "Désactivée",
+      "since": "Depuis le {{date}}",
+      "codesLeft_zero": "Aucun code de secours restant.",
+      "codesLeft_one": "1 code de secours restant.",
+      "codesLeft_two": "{{count}} codes de secours restants.",
+      "codesLeft_few": "{{count}} codes de secours restants.",
+      "codesLeft_many": "{{count}} codes de secours restants.",
+      "codesLeft_other": "{{count}} codes de secours restants."
+    },
+    "codes": {
+      "title": "Vos codes de secours",
+      "intro": "Conservez ces 10 codes en lieu sûr. Chacun sert une fois si vous perdez votre téléphone. Ils ne sont affichés que maintenant.",
+      "copy": "Copier",
+      "copyFailed": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+      "copied": "Codes de secours copiés.",
+      "download": "Télécharger (.txt)",
+      "saved": "Je les ai enregistrés",
+      "fileHeader": "Codes de secours jotia : chacun ne sert qu'une fois"
+    },
+    "regenerate": {
+      "button": "Nouveaux codes de secours",
+      "title": "Obtenir de nouveaux codes de secours",
+      "intro": "Les anciens codes cesseront de fonctionner. Saisissez le code actuel de votre application.",
+      "submit": "Générer de nouveaux codes"
+    },
+    "disable": {
+      "button": "Désactiver",
+      "title": "Désactiver l'authentification à deux facteurs",
+      "intro": "Saisissez un code actuel ou un code de secours pour confirmer.",
+      "submit": "Désactiver"
+    },
+    "toast": {
+      "enabled": "L'authentification à deux facteurs est activée.",
+      "disabled": "L'authentification à deux facteurs est désactivée.",
+      "regenerated": "Nouveaux codes de secours créés."
+    },
+    "wrongCodeLeft_zero": "Code incorrect. Plus aucune tentative.",
+    "wrongCodeLeft_one": "Code incorrect. 1 tentative restante.",
+    "wrongCodeLeft_two": "Code incorrect. {{count}} tentatives restantes.",
+    "wrongCodeLeft_few": "Code incorrect. {{count}} tentatives restantes.",
+    "wrongCodeLeft_many": "Code incorrect. {{count}} tentatives restantes.",
+    "wrongCodeLeft_other": "Code incorrect. {{count}} tentatives restantes."
+  },
+  "admin": {
+    "cancel": "Annuler",
+    "yes": "Oui",
+    "no": "Non",
+    "rankTooLow": "Votre rôle est trop bas pour faire cela à cette personne. Vous ne pouvez agir que sur des personnes de rôle inférieur au vôtre.",
+    "deletedUser": "Utilisateur supprimé",
+    "forbidden": {
+      "title": "Réservé à l’équipe",
+      "text": "Votre rôle ne donne pas accès à cette page."
+    },
+    "roles": {
+      "USER": "Utilisateur",
+      "MODERATOR": "Modérateur",
+      "ADMIN": "Administrateur",
+      "SUPER_ADMIN": "Super administrateur"
+    },
+    "status": {
+      "active": "Actif",
+      "banned": "Banni",
+      "deleted": "Supprimé"
+    },
+    "users": {
+      "auditLink": "Journal d’audit",
+      "search": "Rechercher par nom d’utilisateur",
+      "searchPlaceholder": "Commence par…",
+      "role": "Rôle",
+      "anyRole": "Tous les rôles",
+      "status": "Statut",
+      "anyStatus": "Tous les statuts",
+      "empty": "Aucun utilisateur ne correspond à ces filtres.",
+      "created": "Inscrit le {{date}}",
+      "count_zero": "Aucun utilisateur",
+      "count_one": "1 utilisateur",
+      "count_two": "{{count}} utilisateurs",
+      "count_few": "{{count}} utilisateurs",
+      "count_many": "{{count}} utilisateurs",
+      "count_other": "{{count}} utilisateurs",
+      "listings_zero": "aucune annonce",
+      "listings_one": "1 annonce",
+      "listings_two": "{{count}} annonces",
+      "listings_few": "{{count}} annonces",
+      "listings_many": "{{count}} annonces",
+      "listings_other": "{{count}} annonces"
+    },
+    "user": {
+      "back": "Retour aux utilisateurs",
+      "notFound": "Cet utilisateur n’existe pas.",
+      "bannedOn": "Banni le {{date}}",
+      "banReason": "Motif",
+      "email": "E-mail",
+      "account": "Type de compte",
+      "provider": {
+        "EMAIL": "E-mail et mot de passe",
+        "FORTY_TWO": "Connexion 42"
+      },
+      "created": "Membre depuis",
+      "twoFactor": "Authentification à deux facteurs",
+      "listings": "Annonces",
+      "reports": "Signalements contre cet utilisateur",
+      "bio": "Bio",
+      "actions": "Actions",
+      "ban": "Bannir",
+      "unban": "Débannir",
+      "edit": "Modifier le profil",
+      "changeRole": "Changer le rôle",
+      "delete": "Supprimer le compte",
+      "noActions": "Vous ne pouvez pas agir sur cet utilisateur : son rôle n’est pas inférieur au vôtre, ou le compte est supprimé.",
+      "history": "Actions récentes de l’équipe sur cet utilisateur",
+      "noHistory": "Aucune action de l’équipe pour le moment.",
+      "resetTwoFactor": "Réinitialiser l’authentification à deux facteurs",
+      "resetTwoFactorDone": "L’authentification à deux facteurs a été réinitialisée. L’utilisateur a été prévenu."
+    },
+    "ban": {
+      "title": "Bannir {{name}}",
+      "text": "L’utilisateur est déconnecté partout et ne peut plus se connecter tant que vous ne le débannissez pas. Rien n’est supprimé.",
+      "reason": "Motif",
+      "reasonHint": "Affiché à l’utilisateur quand il essaie de se connecter. Obligatoire, 500 caractères maximum.",
+      "confirm": "Bannir cet utilisateur",
+      "done": "Utilisateur banni."
+    },
+    "unban": {
+      "done": "Utilisateur débanni."
+    },
+    "edit": {
+      "title": "Modifier {{name}}",
+      "text": "Vous pouvez changer le nom d’utilisateur, la bio, ou retirer la photo. L’utilisateur est prévenu. L’e-mail, le mot de passe et la double authentification ne sont jamais modifiables.",
+      "username": "Nom d’utilisateur",
+      "bio": "Bio",
+      "removeAvatar": "Retirer la photo de profil",
+      "save": "Enregistrer",
+      "done": "Profil mis à jour."
+    },
+    "role": {
+      "title": "Changer le rôle de {{name}}",
+      "text": "Rôle actuel : {{role}}. Vous ne pouvez donner que des rôles inférieurs au vôtre. L’utilisateur est prévenu.",
+      "newRole": "Nouveau rôle",
+      "confirm": "Changer le rôle",
+      "done": "Rôle modifié."
+    },
+    "delete": {
+      "title": "Supprimer {{name}}",
+      "warning": "Cette action est irréversible.",
+      "wiped": "Effacés : nom, e-mail, photo, mot de passe, lien 42, double authentification et fichiers envoyés dans les discussions.",
+      "removed": "Retirés : annonces actives, amis, favoris, clés d’API, sessions.",
+      "kept": "Conservé : la ligne du compte, devenue « Utilisateur supprimé », pour que les discussions et les avis des autres restent intacts.",
+      "typeToConfirm": "Saisissez « {{name}} » pour confirmer",
+      "confirm": "Supprimer ce compte",
+      "done": "Compte supprimé."
+    },
+    "audit": {
+      "usersLink": "Utilisateurs",
+      "action": "Action",
+      "anyAction": "Toutes les actions",
+      "clearPeople": "Retirer le filtre par personne",
+      "empty": "Aucune entrée ne correspond à ces filtres.",
+      "actions": {
+        "USER_BANNED": "a banni",
+        "USER_UNBANNED": "a débanni",
+        "USER_EDITED": "a modifié le profil de",
+        "USER_DELETED": "a supprimé le compte de",
+        "ROLE_CHANGED": "a changé le rôle de",
+        "LISTING_REMOVED": "a retiré une annonce de",
+        "TWO_FACTOR_RESET": "a réinitialisé la double authentification de"
+      },
+      "fields": {
+        "username": "nom d’utilisateur",
+        "bio": "bio",
+        "avatar": "photo"
+      },
+      "keys": {
+        "reason": "Motif",
+        "previousReason": "Motif précédent",
+        "oldRole": "Ancien rôle",
+        "newRole": "Nouveau rôle",
+        "role": "Rôle",
+        "fields": "Champs",
+        "oldUsername": "Ancien nom",
+        "newUsername": "Nouveau nom"
+      }
+    }
+  },
+  "account": {
+    "cancel": "Annuler",
+    "delete": {
+      "title": "Supprimer mon compte",
+      "intro": "La suppression de votre compte est définitive.",
+      "wiped": "Effacés : votre nom, e-mail, photo, mot de passe, lien 42, double authentification et les fichiers envoyés dans les discussions.",
+      "removed": "Retirés : vos annonces actives, amis, favoris, clés d’API et toutes les sessions.",
+      "stays": "Ce qui reste : vos discussions et avis restent visibles pour les autres, avec votre nom remplacé par « Utilisateur supprimé ». Les annonces vendues restent comme historique.",
+      "superAdmin": "Les comptes super administrateur ne peuvent pas être supprimés depuis l’application.",
+      "open": "Supprimer mon compte…",
+      "dialogTitle": "Supprimer mon compte ?",
+      "warning": "Cette action est irréversible. Vous serez déconnecté partout.",
+      "password": "Votre mot de passe",
+      "typeUsername": "Saisissez votre nom d’utilisateur « {{name}} » pour confirmer",
+      "twoFactorCode": "Code de double authentification",
+      "confirm": "Supprimer définitivement mon compte",
+      "done": "Votre compte a été supprimé."
+    }
+  },
+  "oauth42": {
+    "button": "Se connecter avec 42",
+    "buttonSignup": "S'inscrire avec 42",
+    "unavailableHint": "La connexion 42 n'est pas disponible sur ce site pour le moment.",
+    "or": "ou",
+    "unavailable": {
+      "title": "Connexion 42 indisponible",
+      "body": "42 n'a pas répondu à temps, nous n'avons donc pas pu vous connecter. Rien n'a été modifié. Réessayez dans un instant, ou connectez-vous avec votre e-mail.",
+      "retry": "Réessayer",
+      "back": "Se connecter par e-mail"
+    }
+  },
+  "reports": {
+    "buttonListing": "Signaler cette annonce",
+    "buttonUser": "Signaler cet utilisateur",
+    "titleListing": "Signaler cette annonce",
+    "titleUser": "Signaler cet utilisateur",
+    "reason": "Pourquoi signalez-vous ceci ?",
+    "reasons": {
+      "SCAM": "Arnaque",
+      "FORBIDDEN_ITEM": "Objet interdit",
+      "OFFENSIVE": "Contenu choquant",
+      "OTHER": "Autre"
+    },
+    "reasonHints": {
+      "SCAM": "Faux article, argent demandé à l’avance, comportement suspect.",
+      "FORBIDDEN_ITEM": "Quelque chose d’interdit sur jotia (armes, drogues, objets volés…).",
+      "OFFENSIVE": "Insultes, haine, contenu pour adultes ou harcèlement.",
+      "OTHER": "Autre chose : expliquez ci-dessous."
+    },
+    "termsLink": "Voir la liste des objets interdits",
+    "comment": "Détails",
+    "commentHint": "{{count}} / {{max}} caractères. Obligatoire pour « Autre ».",
+    "cancel": "Annuler",
+    "submit": "Envoyer le signalement",
+    "sent": "Merci, nos modérateurs vont l’examiner."
+  },
+  "moderation": {
+    "intro": "Signalements envoyés par les membres. Les plus anciens d’abord : personne n’attend indéfiniment.",
+    "tabsLabel": "Statut des signalements",
+    "tabs": {
+      "OPEN": "Ouverts",
+      "RESOLVED": "Résolus",
+      "DISMISSED": "Rejetés"
+    },
+    "filter": {
+      "label": "Élément signalé",
+      "all": "Annonces et utilisateurs",
+      "listing": "Annonces",
+      "user": "Utilisateurs"
+    },
+    "empty": {
+      "OPEN": "Aucun signalement ouvert. Bravo !",
+      "RESOLVED": "Aucun signalement résolu pour l’instant.",
+      "DISMISSED": "Aucun signalement rejeté pour l’instant."
+    },
+    "count": "Signalements : {{count}}",
+    "reportedBy": "Signalé par {{name}}",
+    "otherReports": "Autres signalements ouverts sur ceci : {{count}}",
+    "noComment": "Aucun commentaire.",
+    "seller": "Vendeur : {{name}}",
+    "note": "Note",
+    "noteHint": "Facultative, 500 caractères maximum. Seuls les modérateurs la voient.",
+    "handled": {
+      "RESOLVED": "Résolu par {{name}} le {{date}}.",
+      "DISMISSED": "Rejeté par {{name}} le {{date}}."
+    },
+    "actions": {
+      "removeListing": "Retirer l’annonce",
+      "banUser": "Bannir l’utilisateur",
+      "resolve": "Résoudre",
+      "dismiss": "Rejeter"
+    },
+    "remove": {
+      "button": "Retirer (modérateur)",
+      "title": "Retirer cette annonce",
+      "text": "L’annonce est retirée définitivement, quel que soit son état. Le vendeur reçoit votre motif, ceux qui l’ont mise en favori ou ont écrit au vendeur sont prévenus, et les signalements ouverts sur cette annonce sont résolus.",
+      "reason": "Motif",
+      "reasonHint": "Le vendeur le lira. Obligatoire, 500 caractères maximum.",
+      "confirm": "Retirer l’annonce",
+      "done": "Annonce retirée."
+    },
+    "resolve": {
+      "title": "Résoudre ce signalement",
+      "text": "Le problème a été traité. L’auteur du signalement est prévenu que le signalement a été traité (rien de plus).",
+      "confirm": "Marquer comme résolu",
+      "done": "Signalement résolu."
+    },
+    "dismiss": {
+      "title": "Rejeter ce signalement",
+      "text": "Rien à faire. L’auteur du signalement est prévenu que le signalement a été traité (rien de plus).",
+      "confirm": "Rejeter le signalement",
+      "done": "Signalement rejeté."
+    }
+  },
+  "status": {
+    "title": "État du service",
+    "intro": "L'état de jotia en ce moment. Cette page se met à jour toute seule toutes les 30 secondes.",
+    "backend": "Serveur",
+    "database": "Base de données",
+    "connections": "Connexions en direct",
+    "connectionsHint": "Onglets connectés pour la messagerie et les notifications.",
+    "lastBackup": "Dernière sauvegarde réussie",
+    "ok": "Fonctionne",
+    "error": "Ne fonctionne pas",
+    "backupAt": "{{date}} ({{ago}})",
+    "backupSize": "Taille : {{size}}",
+    "backupNone": "Aucune sauvegarde réussie pour le moment",
+    "backupOld": "Attention : la dernière sauvegarde date de plus de 2 jours.",
+    "backupMissing": "Attention : aucune sauvegarde n'a encore été faite.",
+    "loadError": "L'état n'a pas pu être chargé. Le serveur est peut-être arrêté.",
+    "retry": "Réessayer"
+  },
+  "ratings": {
+    "outOf": "{{stars}} sur 5",
+    "summary_zero": "{{average}} / 5 ({{total}} avis)",
+    "summary_one": "{{average}} / 5 ({{total}} avis)",
+    "summary_two": "{{average}} / 5 ({{total}} avis)",
+    "summary_few": "{{average}} / 5 ({{total}} avis)",
+    "summary_many": "{{average}} / 5 ({{total}} avis)",
+    "summary_other": "{{average}} / 5 ({{total}} avis)",
+    "title": "Avis",
+    "emptyTitle": "Pas encore d’avis",
+    "emptyText": "Les avis des acheteurs apparaîtront ici.",
+    "rateTitle": "Noter le vendeur",
+    "rateText": "Comment s’est passée la vente avec {{seller}} ? Vous seul pouvez noter cette vente, une seule fois.",
+    "legend": "Votre note",
+    "comment": "Commentaire",
+    "count": "{{count}} / {{max}}",
+    "send": "Envoyer ma note",
+    "sending": "Envoi…",
+    "chooseStars": "Choisissez un nombre d’étoiles.",
+    "saved": "Merci ! Votre note a été envoyée.",
+    "yourRating": "Votre note",
+    "noComment": "Aucun commentaire.",
+    "by": "Par {{name}}",
+    "about": "À propos de « {{title}} »"
+  }
+}

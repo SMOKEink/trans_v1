@@ -1,0 +1,122 @@
+/* Self-hosted fonts (no request to Google, design 06-lovable-design §3):
+   Fraunces (display serif: headings and the wordmark), DM Sans (interface text),
+   IBM Plex Sans Arabic (every Arabic letter). */
+@import '@fontsource/fraunces/latin-600.css';
+@import '@fontsource/fraunces/latin-700.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/dm-sans/latin-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+
+@import 'tailwindcss';
+
+/*
+ * Visual identity (docs/design/06-lovable-design.md, the "Lovable" look): the calm of a modern
+ * marketplace with the soul of a Moroccan souk. Zellige green, red, white and black only, real
+ * zellige photographs (components/ZelligePhoto.tsx), tight corners and thin borders instead of
+ * shadows.
+ * `--color-*: initial` removes Tailwind's default palette: these tokens are the ONLY colours
+ * (scripts/check-colors.mjs refuses any other colour class or a hard-coded hex value).
+ *   bg-green-700 · text-red-600 · text-danger · text-ink · text-text · text-muted · border-line
+ *   bg-surface · bg-white · text-amber — tints with an opacity modifier: bg-danger/10, bg-ink/60.
+ */
+@theme {
+  --font-sans: 'DM Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'Fraunces', 'IBM Plex Sans Arabic', Georgia, serif;
+
+  --color-*: initial;
+  --color-green-700: #006132; /* zellige green: primary buttons, links, focus ring, selected */
+  --color-green-600: #1a7146; /* primary hover (green at 90 %) */
+  --color-green-50: #def1e3; /* selected chips, hover of quiet buttons, success backgrounds */
+  --color-red-600: #be222a; /* zellige red: the "Sell an item" button only (one red CTA) */
+  --color-red-700: #a9131f; /* red hover */
+  --color-danger: #b42318; /* errors and destructive actions, always with an icon + text */
+  --color-ink: #0f0f0f; /* headings, prices, dark layers over photos */
+  --color-text: #1a1a1a; /* body text */
+  --color-muted: #585858; /* secondary text */
+  --color-line: #d4d9d6; /* borders and dividers (borders replace shadows) */
+  --color-surface: #ecf5ee; /* faint green tint: footer, promise band, quiet panels */
+  --color-white: #ffffff; /* page background, cards, inputs, navbar */
+  --color-amber: #b54708; /* only "Reserved" and warnings */
+
+  /* Tight corners everywhere: 6 px (rounded-md). Only avatars, dots and counters are round. */
+  --radius-md: 0.375rem;
+
+  /* No shadow on cards: a 1 px border, darker on hover. Only floating layers (menus, dialogs,
+     toasts) get this one soft shadow so they separate from the page. */
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 12%);
+
+  /* Type scale: hero 72/40 px, title 32, section 22. Headings: Fraunces, line-height 1.1. */
+  --text-hero: 4.5rem;
+  --text-hero--line-height: 1.05;
+  --text-title: 2rem;
+  --text-title--line-height: 1.15;
+  --text-section: 1.375rem;
+  --text-section--line-height: 1.2;
+}
+
+/* Arabic: the Arabic font first (its Latin digits and punctuation then match the text). */
+html[lang='ar'] {
+  --font-sans: 'IBM Plex Sans Arabic', 'DM Sans', system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', 'Fraunces', serif;
+}
+
+/* Base styles in the `base` layer, so any utility class (e.g. text-white on a heading) wins. */
+@layer base {
+  html {
+    background-color: var(--color-white);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    line-height: 1.6;
+    background-color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Headings: the display serif (Fraunces; the Arabic font in Arabic), semibold, tight
+     line-height, balanced lines, ink colour. No letter-spacing (it breaks joined Arabic letters). */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  /* Borders are the main separator of this design: one colour for all of them. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  ::selection {
+    background: var(--color-green-50);
+    color: var(--color-ink);
+  }
+
+  /* Visible keyboard focus everywhere (accessibility): the primary green. */
+  :focus-visible {
+    outline: 3px solid var(--color-green-700);
+    outline-offset: 2px;
+  }
+}
+
+/* Respect the "reduce motion" setting of the user. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

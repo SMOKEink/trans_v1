@@ -1,0 +1,43 @@
+# Same steps as `make check` (+ the end-to-end tests), for the team's own GitHub repository.
+# Every pull request must be green before "Rebase and merge" (docs/design/04-final-decisions.md §2).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks scans the whole history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: make check (secrets, lint, format, types, i18n, CSS, migrations, tests, docker build)
+        run: make check
+
+  e2e:
+    runs-on: ubuntu-24.04
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox msedge
+      - run: make env
+      - name: make e2e-all (full stack over HTTPS + Playwright in Chrome, Firefox and Edge)
+        run: make e2e-all
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/

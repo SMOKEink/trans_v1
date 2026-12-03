@@ -1,0 +1,13 @@
+# Grafana reads this at startup: the Prometheus data source exists without any click.
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus # dashboards refer to this fixed uid
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 15s
+      manageAlerts: true # Prometheus alert rules appear on Grafana's alerting page

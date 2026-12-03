@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Palette tokens green-50 (#e8f3ec) and green-700 (#006233). -->
+  <rect width="128" height="128" fill="#e8f3ec"/>
+  <circle cx="64" cy="50" r="22" fill="#006233"/>
+  <path d="M20 128c0-26 20-44 44-44s44 18 44 44z" fill="#006233"/>
+</svg>

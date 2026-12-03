@@ -1,0 +1,10 @@
+# Grafana loads every JSON file of /etc/grafana/dashboards (= infra/grafana/dashboards/) into the folder "jotia".
+apiVersion: 1
+providers:
+  - name: jotia
+    folder: jotia
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/dashboards

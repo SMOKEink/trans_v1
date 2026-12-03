@@ -1,0 +1,174 @@
+# jotia — the whole stack with one command (`make`).
+# Only nginx publishes a port (HTTPS_PORT, default 8443). Everything else stays on Docker's internal network.
+
+services:
+  postgres:
+    image: postgres:18.7-trixie
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?run make env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make env}
+      POSTGRES_DB: ${POSTGRES_DB:?run make env}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    init: true # PID 1 = tiny init: signals (docker stop) reach Node → graceful shutdown
+    env_file:
+      # Optional here so `docker compose build` works without a .env (CI); `make` refuses to start without it.
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      UPLOADS_DIR: /app/backend/uploads
+      BACKUP_STATUS_FILE: /app/backups/last-success.json
+      DEMO_PHOTOS_DIR: /app/demo-photos # read only by `make demo` (F18)
+    volumes:
+      - uploads:/app/backend/uploads
+      - ./infra/demo/photos:/app/demo-photos:ro # the team drops photos here, then re-runs make demo
+      - ./backups:/app/backups:ro # only to read last-success.json for the /status page
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ---------- backups (F17): one archive (database + uploads) every BACKUP_INTERVAL_HOURS ----------
+  # Archives go to ./backups on the host (a bind mount, NOT a volume): `make fclean` erases the
+  # volumes but never this folder, so `make restore` can bring everything back.
+  backup:
+    image: postgres:18.7-trixie # already has pg_dump, pg_isready, tar and sh: nothing new to download
+    restart: unless-stopped
+    init: true
+    # Runs as the host user, so the archives belong to you (make exports your uid/gid; 1000 otherwise).
+    user: '${BACKUP_UID:-1000}:${BACKUP_GID:-1000}'
+    entrypoint: ['sh', '/usr/local/bin/backup-loop.sh']
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER:?run make env}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?run make env}
+      PGDATABASE: ${POSTGRES_DB:?run make env}
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+    volumes:
+      - uploads:/uploads:ro
+      - ./backups:/backups
+      - ./infra/backup/backup-loop.sh:/usr/local/bin/backup-loop.sh:ro
+      - ./infra/backup/backup-once.sh:/usr/local/bin/backup-once.sh:ro
+    healthcheck: # "can I still write the archives?" (a wrong folder owner is the usual problem)
+      test: ['CMD-SHELL', 'test -w /backups']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+    restart: unless-stopped
+    ports:
+      - '${HTTPS_PORT:-8443}:8443'
+    volumes:
+      - certs:/etc/nginx/certs
+      - uploads:/var/www/uploads:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # ---------- monitoring (F07): all internal, only reachable through nginx at /grafana/ ----------
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://localhost:9090/-/healthy']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    restart: unless-stopped
+    pid: host
+    command:
+      - --path.rootfs=/host
+    volumes:
+      - /:/host:ro,rslave # the HOST's disks and memory, read-only (on Docker Desktop: the Linux VM's)
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://localhost:9100/metrics']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.21.1
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_NAME: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://localhost:9187/metrics']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nginx-exporter:
+    image: nginx/nginx-prometheus-exporter:1.5.3
+    restart: unless-stopped
+    command:
+      - --nginx.scrape-uri=http://nginx:8080/stub_status
+    depends_on:
+      - nginx # (this image has no shell or wget: no health check)
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    restart: unless-stopped
+    environment:
+      GF_SERVER_ROOT_URL: ${PUBLIC_URL:-https://localhost:8443}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: 'true'
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?run make env}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?run make env}
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      # No call to the outside world (no telemetry, no update check, no news feed).
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_NEWS_NEWS_FEED_ENABLED: 'false'
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/etc/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://localhost:3000/grafana/api/health']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:
+  uploads:
+  certs:
+  prometheus-data:
+  grafana-data:

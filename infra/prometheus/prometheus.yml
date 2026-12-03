@@ -1,0 +1,28 @@
+# Prometheus: PULLS metrics from every target below every 15 s. Everything is on Docker's internal network.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: backend # our Node app, internal metrics port (never exposed by nginx)
+    static_configs:
+      - targets: ['backend:9100']
+
+  - job_name: node # the machine: CPU, memory, disk
+    static_configs:
+      - targets: ['node-exporter:9100']
+
+  - job_name: postgres # connections, database size, activity
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+
+  - job_name: nginx # connections (nginx's internal stub_status page)
+    static_configs:
+      - targets: ['nginx-exporter:9113']
+
+  - job_name: prometheus # Prometheus watches itself
+    static_configs:
+      - targets: ['localhost:9090']

@@ -1,0 +1,11 @@
+# gitleaks configuration: default rules + a few known-safe test values.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test-only values (never real secrets)"
+paths = [
+  '''backend/test/helpers/factories\.ts''',
+  '''backend/vitest\.config\.ts''',
+  '''\.env\.example''',
+]

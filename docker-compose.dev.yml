@@ -1,0 +1,35 @@
+# `make dev`: same stack, but with hot reload. The repository is mounted into the containers
+# (it uses the node_modules installed on your machine by `npm install`).
+services:
+  backend:
+    image: jotia-dev-node
+    build:
+      context: .
+      dockerfile: infra/dev/Dockerfile
+    user: node
+    working_dir: /app/backend
+    command: ['sh', 'start.sh']
+    environment:
+      NODE_ENV: development
+      DEV_WATCH: '1'
+      UPLOADS_DIR: /app/backend/uploads
+    volumes:
+      - .:/app
+      - uploads:/app/backend/uploads
+
+  frontend-dev:
+    image: jotia-dev-node
+    user: node
+    working_dir: /app/frontend
+    command: ['npx', 'vite', '--host', '0.0.0.0']
+    volumes:
+      - .:/app
+    depends_on:
+      - backend
+
+  nginx:
+    volumes:
+      - ./infra/nginx/snippets/frontend-dev.conf:/etc/nginx/snippets/frontend.conf:ro
+    depends_on:
+      frontend-dev:
+        condition: service_started
